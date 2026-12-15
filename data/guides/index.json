@@ -1,0 +1,248 @@
+[
+ {
+  "id": "quick-sorcerer",
+  "title": "A Quick Guide to Pathfinder Sorcerers",
+  "classes": [
+   "sorcerer"
+  ],
+  "count": 88
+ },
+ {
+  "id": "sorc-blaster-pfs",
+  "title": "Sorc Nuke/Blast Guide for PFS",
+  "classes": [
+   "sorcerer"
+  ],
+  "count": 86
+ },
+ {
+  "id": "summoner-specialist",
+  "title": "Summoners - Specialist Sorcerers with a Party of Their Own",
+  "classes": [
+   "summoner"
+  ],
+  "count": 111
+ },
+ {
+  "id": "eidolon-alt",
+  "title": "Summoning Information - an Alternate Eidolon",
+  "classes": [
+   "summoner"
+  ],
+  "count": 0
+ },
+ {
+  "id": "arcane-archer",
+  "title": "Arcane Archer Guide",
+  "classes": [
+   "arcane-archer"
+  ],
+  "count": 213
+ },
+ {
+  "id": "archer-paladin",
+  "title": "Archer Paladin",
+  "classes": [
+   "paladin"
+  ],
+  "count": 37
+ },
+ {
+  "id": "bloatrager",
+  "title": "Bloatrager: A Mini-guide to Pathfinder's Weirdest Dedicated Caster",
+  "classes": [
+   "bloodrager"
+  ],
+  "count": 58
+ },
+ {
+  "id": "bamf-bloodrager",
+  "title": "One B.A.M.F's Guide to the Bloodrager",
+  "classes": [
+   "bloodrager"
+  ],
+  "count": 25
+ },
+ {
+  "id": "iron-caster",
+  "title": "Guide to the Iron Caster (Item Mastery feats)",
+  "classes": [
+   "_any"
+  ],
+  "count": 24
+ },
+ {
+  "id": "njolly-alchemist",
+  "title": "Chasing the Philosopher's Stone: N. Jolly's Guide to the Pathfinder Alchemist",
+  "classes": [
+   "alchemist"
+  ],
+  "count": 665
+ },
+ {
+  "id": "duelist",
+  "title": "Duelist",
+  "classes": [
+   "duelist"
+  ],
+  "count": 166
+ },
+ {
+  "id": "forger-magus",
+  "title": "Forger's Supplemental Guide to the Updated Magus",
+  "classes": [
+   "magus"
+  ],
+  "count": 187
+ },
+ {
+  "id": "cleric-dip",
+  "title": "Guide to Dipping Cleric",
+  "classes": [
+   "cleric"
+  ],
+  "count": 93
+ },
+ {
+  "id": "iluzry-barbarian",
+  "title": "Iluzry's Barbarian Guide...Sort Of",
+  "classes": [
+   "barbarian"
+  ],
+  "count": 62
+ },
+ {
+  "id": "reddit-ragers",
+  "title": "Reddit Guide to Ragers",
+  "classes": [
+   "barbarian",
+   "bloodrager"
+  ],
+  "count": 566
+ },
+ {
+  "id": "iluzry-druid",
+  "title": "Iluzry's Guide to Druid Spellcasting",
+  "classes": [
+   "druid"
+  ],
+  "count": 128
+ },
+ {
+  "id": "iluzry-arcanist",
+  "title": "Iluzry's Guide to the Arcanist",
+  "classes": [
+   "arcanist"
+  ],
+  "count": 197
+ },
+ {
+  "id": "iluzry-shaman",
+  "title": "Iluzry's Guide to Shamans",
+  "classes": [
+   "shaman"
+  ],
+  "count": 152
+ },
+ {
+  "id": "iluzry-cavalier",
+  "title": "Iluzry's Guide to the Samurai/Cavalier",
+  "classes": [
+   "cavalier",
+   "samurai"
+  ],
+  "count": 116
+ },
+ {
+  "id": "iluzry-slayer",
+  "title": "Iluzry's Guide to the Slayer",
+  "classes": [
+   "slayer"
+  ],
+  "count": 171
+ },
+ {
+  "id": "in-totality",
+  "title": "In Totality: The Ultimate Guide to Every Cleric, Oracle, and Warpriest Spell",
+  "classes": [
+   "cleric",
+   "oracle",
+   "warpriest"
+  ],
+  "count": 1110
+ },
+ {
+  "id": "occultist-trappings",
+  "title": "Occultist Guide to Trappings of the Warrior",
+  "classes": [
+   "occultist"
+  ],
+  "count": 827
+ },
+ {
+  "id": "occultist-junk",
+  "title": "One Man's Junk is Another Man's Power",
+  "classes": [
+   "occultist"
+  ],
+  "count": 253
+ },
+ {
+  "id": "unchained-rogue",
+  "title": "One Thousand Years of Death: A Guide to the Unchained Rogue",
+  "classes": [
+   "rogue"
+  ],
+  "count": 927
+ },
+ {
+  "id": "pyrokineticist",
+  "title": "Pyrokineticist (Kineticist of Fire)",
+  "classes": [
+   "kineticist"
+  ],
+  "count": 111
+ },
+ {
+  "id": "arcane-trickster",
+  "title": "SignificantOtter's Guide to the Full-Caster Arcane Trickster",
+  "classes": [
+   "arcane-trickster",
+   "wizard",
+   "sorcerer"
+  ],
+  "count": 212
+ },
+ {
+  "id": "mesmerist",
+  "title": "The Grandeur of Delusions - A PF Mesmerist Guide",
+  "classes": [
+   "mesmerist"
+  ],
+  "count": 121
+ },
+ {
+  "id": "inquisitor-symposium",
+  "title": "The Inquisitor's Symposium: A Guide to the Pathfinder Inquisitor",
+  "classes": [
+   "inquisitor"
+  ],
+  "count": 1697
+ },
+ {
+  "id": "muscle-wizard",
+  "title": "The Muscle Wizard",
+  "classes": [
+   "wizard"
+  ],
+  "count": 247
+ },
+ {
+  "id": "ctp-psychic",
+  "title": "Think It, And So It Shall Be: CTP's Guide to Psychics",
+  "classes": [
+   "psychic"
+  ],
+  "count": 508
+ }
+]
