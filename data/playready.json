@@ -1,0 +1,2419 @@
+{
+ "classBuffs": [
+  {
+   "name": "Rage",
+   "class": "barbarian",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "str",
+     "formula": "L>=20?8:L>=11?6:4",
+     "type": "morale"
+    },
+    {
+     "target": "con",
+     "formula": "L>=20?8:L>=11?6:4",
+     "type": "morale"
+    },
+    {
+     "target": "will",
+     "formula": "L>=20?4:L>=11?3:2",
+     "type": "morale"
+    },
+    {
+     "target": "ac",
+     "formula": "-2",
+     "type": "untyped"
+    }
+   ],
+   "text": "+4 morale to Str and Con, +2 morale on Will saves, -2 AC (greater rage at 11, mighty rage at 20)."
+  },
+  {
+   "name": "Bloodrage",
+   "class": "bloodrager",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "str",
+     "formula": "L>=20?8:L>=11?6:4",
+     "type": "morale"
+    },
+    {
+     "target": "con",
+     "formula": "L>=20?8:L>=11?6:4",
+     "type": "morale"
+    },
+    {
+     "target": "will",
+     "formula": "L>=20?4:L>=11?3:2",
+     "type": "morale"
+    },
+    {
+     "target": "ac",
+     "formula": "-2",
+     "type": "untyped"
+    }
+   ],
+   "text": "As rage; bloodline powers trigger while bloodraging."
+  },
+  {
+   "name": "Mutagen (Strength)",
+   "class": "alchemist",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "str",
+     "formula": "L>=16?8:L>=12?6:4",
+     "type": "alchemical"
+    },
+    {
+     "target": "int",
+     "formula": "-2",
+     "type": "alchemical"
+    },
+    {
+     "target": "nac",
+     "formula": "L>=16?6:L>=12?4:2",
+     "type": "untyped"
+    }
+   ],
+   "text": "Mutagen: +4 alchemical to a physical ability, -2 to the matching mental ability, +2 natural armor."
+  },
+  {
+   "name": "Inspire Courage",
+   "class": "bard",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1+floor((L+1)/6)",
+     "type": "competence"
+    },
+    {
+     "target": "wdamage",
+     "formula": "1+floor((L+1)/6)",
+     "type": "competence"
+    }
+   ],
+   "text": "Allies gain a competence bonus on attack and weapon damage rolls (and saves vs. fear)."
+  },
+  {
+   "name": "Judgment: Destruction",
+   "class": "inquisitor",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "wdamage",
+     "formula": "1+floor(L/3)",
+     "type": "sacred"
+    }
+   ],
+   "text": "Sacred bonus on weapon damage rolls."
+  },
+  {
+   "name": "Judgment: Justice",
+   "class": "inquisitor",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1+floor(L/5)",
+     "type": "sacred"
+    }
+   ],
+   "text": "Sacred bonus on attack rolls."
+  },
+  {
+   "name": "Bane",
+   "class": "inquisitor",
+   "minLevel": 5,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "2",
+     "type": "untyped"
+    },
+    {
+     "target": "wdamage",
+     "formula": "2",
+     "type": "untyped"
+    }
+   ],
+   "text": "Weapon gains bane against a chosen creature type: +2 attack, +2d6+2 damage (add the 2d6 on the roll)."
+  },
+  {
+   "name": "Smite Evil",
+   "class": "paladin",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "@abilities.cha.mod",
+     "type": "untyped"
+    },
+    {
+     "target": "wdamage",
+     "formula": "L",
+     "type": "untyped"
+    },
+    {
+     "target": "ac",
+     "formula": "@abilities.cha.mod",
+     "type": "deflection"
+    }
+   ],
+   "text": "Against the smitten evil creature: +Cha to hit, +level damage (double on the first hit vs. outsiders, dragons, undead), +Cha deflection AC."
+  },
+  {
+   "name": "Studied Target",
+   "class": "slayer",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1+floor(L/5)",
+     "type": "untyped"
+    },
+    {
+     "target": "wdamage",
+     "formula": "1+floor(L/5)",
+     "type": "untyped"
+    }
+   ],
+   "text": "Against the studied target: bonus on attack, damage and some skill checks."
+  },
+  {
+   "name": "Challenge",
+   "class": "cavalier",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "wdamage",
+     "formula": "L",
+     "type": "untyped"
+    },
+    {
+     "target": "ac",
+     "formula": "-2",
+     "type": "untyped"
+    }
+   ],
+   "text": "Bonus damage against the challenged foe; -2 AC against others."
+  },
+  {
+   "name": "Challenge",
+   "class": "samurai",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "wdamage",
+     "formula": "L",
+     "type": "untyped"
+    },
+    {
+     "target": "ac",
+     "formula": "-2",
+     "type": "untyped"
+    }
+   ],
+   "text": "Bonus damage against the challenged foe; -2 AC against others."
+  },
+  {
+   "name": "Favored Enemy (first)",
+   "class": "ranger",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "2+2*floor(L/5)",
+     "type": "untyped"
+    },
+    {
+     "target": "wdamage",
+     "formula": "2+2*floor(L/5)",
+     "type": "untyped"
+    }
+   ],
+   "text": "Against the first favored enemy type (bonus grows as later enemies are added)."
+  },
+  {
+   "name": "Arcane Pool: Weapon Enhancement",
+   "class": "magus",
+   "minLevel": 1,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1+floor((L-1)/4)",
+     "type": "enh"
+    },
+    {
+     "target": "wdamage",
+     "formula": "1+floor((L-1)/4)",
+     "type": "enh"
+    }
+   ],
+   "text": "Spend 1 arcane pool point: the weapon gains an enhancement bonus (or special abilities) for 1 minute."
+  },
+  {
+   "name": "Sacred Weapon Enhancement",
+   "class": "warpriest",
+   "minLevel": 4,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "floor(L/4)",
+     "type": "enh"
+    },
+    {
+     "target": "wdamage",
+     "formula": "floor(L/4)",
+     "type": "enh"
+    }
+   ],
+   "text": "Swift action: the sacred weapon gains an enhancement bonus."
+  },
+  {
+   "name": "Elemental Overflow",
+   "class": "kineticist",
+   "minLevel": 3,
+   "kind": "class",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "min(floor(L/3),3)",
+     "type": "untyped"
+    },
+    {
+     "target": "sdamage",
+     "formula": "2*min(floor(L/3),3)",
+     "type": "untyped"
+    }
+   ],
+   "text": "Bonus on kinetic blast attack and damage based on burn accepted (shown at maximum)."
+  },
+  {
+   "name": "Fighting Defensively",
+   "class": "_any",
+   "minLevel": 1,
+   "kind": "combat",
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "-4",
+     "type": "untyped"
+    },
+    {
+     "target": "ac",
+     "formula": "2",
+     "type": "dodge"
+    }
+   ],
+   "text": "-4 attack, +2 dodge AC (better with 3 ranks of Acrobatics)."
+  }
+ ],
+ "spellBuffs": [
+  {
+   "name": "Mage Armor",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "aac",
+     "formula": "4",
+     "type": "base"
+    }
+   ],
+   "text": "+4 armor bonus to AC (works against incorporeal)."
+  },
+  {
+   "name": "Shield",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "sac",
+     "formula": "4",
+     "type": "base"
+    }
+   ],
+   "text": "+4 shield bonus to AC; immune to magic missile."
+  },
+  {
+   "name": "Shield of Faith",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "ac",
+     "formula": "min(2+floor(CL/6),5)",
+     "type": "deflection"
+    }
+   ],
+   "text": "Deflection bonus to AC."
+  },
+  {
+   "name": "Barkskin",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "nac",
+     "formula": "min(2+floor(max(CL-3,0)/3),5)",
+     "type": "enh"
+    }
+   ],
+   "text": "Enhancement bonus to natural armor."
+  },
+  {
+   "name": "Magic Vestment",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "aac",
+     "formula": "min(max(floor(CL/4),1),5)",
+     "type": "enh"
+    }
+   ],
+   "text": "Enhancement bonus to armor or shield."
+  },
+  {
+   "name": "Protection from Evil",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "ac",
+     "formula": "2",
+     "type": "deflection"
+    },
+    {
+     "target": "allSavingThrows",
+     "formula": "2",
+     "type": "resist"
+    }
+   ],
+   "text": "+2 deflection AC and +2 resistance on saves vs. evil."
+  },
+  {
+   "name": "Resistance",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "allSavingThrows",
+     "formula": "1",
+     "type": "resist"
+    }
+   ],
+   "text": "+1 resistance bonus on saves."
+  },
+  {
+   "name": "Bless",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1",
+     "type": "morale"
+    }
+   ],
+   "text": "+1 morale bonus on attack rolls (and saves vs. fear)."
+  },
+  {
+   "name": "Prayer",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1",
+     "type": "luck"
+    },
+    {
+     "target": "wdamage",
+     "formula": "1",
+     "type": "luck"
+    },
+    {
+     "target": "allSavingThrows",
+     "formula": "1",
+     "type": "luck"
+    },
+    {
+     "target": "skills",
+     "formula": "1",
+     "type": "luck"
+    }
+   ],
+   "text": "+1 luck on attacks, damage, saves and skills."
+  },
+  {
+   "name": "Divine Favor",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "min(max(floor(CL/3),1),3)",
+     "type": "luck"
+    },
+    {
+     "target": "wdamage",
+     "formula": "min(max(floor(CL/3),1),3)",
+     "type": "luck"
+    }
+   ],
+   "text": "Luck bonus on attack and weapon damage rolls."
+  },
+  {
+   "name": "Divine Power",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "min(floor(CL/3),6)",
+     "type": "luck"
+    },
+    {
+     "target": "wdamage",
+     "formula": "min(floor(CL/3),6)",
+     "type": "luck"
+    }
+   ],
+   "text": "Luck bonus on attack, damage and Strength checks; extra attack on a full attack; temporary HP."
+  },
+  {
+   "name": "Heroism",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "2",
+     "type": "morale"
+    },
+    {
+     "target": "allSavingThrows",
+     "formula": "2",
+     "type": "morale"
+    },
+    {
+     "target": "skills",
+     "formula": "2",
+     "type": "morale"
+    }
+   ],
+   "text": "+2 morale on attacks, saves and skills."
+  },
+  {
+   "name": "Greater Heroism",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "4",
+     "type": "morale"
+    },
+    {
+     "target": "allSavingThrows",
+     "formula": "4",
+     "type": "morale"
+    },
+    {
+     "target": "skills",
+     "formula": "4",
+     "type": "morale"
+    }
+   ],
+   "text": "+4 morale on attacks, saves and skills; immune to fear."
+  },
+  {
+   "name": "Good Hope",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "2",
+     "type": "morale"
+    },
+    {
+     "target": "wdamage",
+     "formula": "2",
+     "type": "morale"
+    },
+    {
+     "target": "allSavingThrows",
+     "formula": "2",
+     "type": "morale"
+    },
+    {
+     "target": "skills",
+     "formula": "2",
+     "type": "morale"
+    }
+   ],
+   "text": "+2 morale on attacks, damage, saves and skills."
+  },
+  {
+   "name": "Haste",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1",
+     "type": "untyped"
+    },
+    {
+     "target": "ac",
+     "formula": "1",
+     "type": "dodge"
+    },
+    {
+     "target": "ref",
+     "formula": "1",
+     "type": "dodge"
+    },
+    {
+     "target": "landSpeed",
+     "formula": "30",
+     "type": "enh"
+    }
+   ],
+   "text": "+1 attack, +1 dodge AC and Reflex, +30 ft. speed, one extra attack on a full attack."
+  },
+  {
+   "name": "Bull's Strength",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "str",
+     "formula": "4",
+     "type": "enh"
+    }
+   ],
+   "text": "+4 enhancement to Strength."
+  },
+  {
+   "name": "Cat's Grace",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "dex",
+     "formula": "4",
+     "type": "enh"
+    }
+   ],
+   "text": "+4 enhancement to Dexterity."
+  },
+  {
+   "name": "Bear's Endurance",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "con",
+     "formula": "4",
+     "type": "enh"
+    }
+   ],
+   "text": "+4 enhancement to Constitution."
+  },
+  {
+   "name": "Owl's Wisdom",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "wis",
+     "formula": "4",
+     "type": "enh"
+    }
+   ],
+   "text": "+4 enhancement to Wisdom."
+  },
+  {
+   "name": "Fox's Cunning",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "int",
+     "formula": "4",
+     "type": "enh"
+    }
+   ],
+   "text": "+4 enhancement to Intelligence."
+  },
+  {
+   "name": "Eagle's Splendor",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "cha",
+     "formula": "4",
+     "type": "enh"
+    }
+   ],
+   "text": "+4 enhancement to Charisma."
+  },
+  {
+   "name": "Enlarge Person",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "str",
+     "formula": "2",
+     "type": "size"
+    },
+    {
+     "target": "dex",
+     "formula": "-2",
+     "type": "size"
+    }
+   ],
+   "text": "One size larger: +2 Str, -2 Dex, -1 attack and AC, reach increases (adjust size on the sheet)."
+  },
+  {
+   "name": "Righteous Might",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "str",
+     "formula": "4",
+     "type": "size"
+    },
+    {
+     "target": "con",
+     "formula": "4",
+     "type": "size"
+    },
+    {
+     "target": "nac",
+     "formula": "2",
+     "type": "enh"
+    }
+   ],
+   "text": "Grow one size: +4 Str and Con, +2 natural armor, DR (adjust size on the sheet)."
+  },
+  {
+   "name": "Longstrider",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "landSpeed",
+     "formula": "10",
+     "type": "enh"
+    }
+   ],
+   "text": "+10 ft. land speed."
+  },
+  {
+   "name": "Expeditious Retreat",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "landSpeed",
+     "formula": "30",
+     "type": "enh"
+    }
+   ],
+   "text": "+30 ft. land speed."
+  },
+  {
+   "name": "Greater Magic Fang",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "min(max(floor(CL/4),1),5)",
+     "type": "enh"
+    },
+    {
+     "target": "wdamage",
+     "formula": "min(max(floor(CL/4),1),5)",
+     "type": "enh"
+    }
+   ],
+   "text": "Enhancement on natural attacks."
+  },
+  {
+   "name": "Magic Weapon",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1",
+     "type": "enh"
+    },
+    {
+     "target": "wdamage",
+     "formula": "1",
+     "type": "enh"
+    }
+   ],
+   "text": "+1 enhancement to one weapon."
+  },
+  {
+   "name": "Greater Magic Weapon",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "min(max(floor(CL/4),1),5)",
+     "type": "enh"
+    },
+    {
+     "target": "wdamage",
+     "formula": "min(max(floor(CL/4),1),5)",
+     "type": "enh"
+    }
+   ],
+   "text": "Enhancement to one weapon."
+  },
+  {
+   "name": "Wrath",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "attack",
+     "formula": "1",
+     "type": "morale"
+    },
+    {
+     "target": "wdamage",
+     "formula": "1",
+     "type": "morale"
+    }
+   ],
+   "text": "+1 morale on attacks and damage against one foe (more at higher CL)."
+  },
+  {
+   "name": "Weapon of Awe",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [
+    {
+     "target": "wdamage",
+     "formula": "2",
+     "type": "sacred"
+    }
+   ],
+   "text": "+2 sacred damage; crits shake the target."
+  },
+  {
+   "name": "False Life",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Temporary hit points: 1d10 + caster level (max +10). Roll and add them on the sheet."
+  },
+  {
+   "name": "Mirror Image",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "1d4 + 1 per three levels images (max 8) absorb attacks."
+  },
+  {
+   "name": "Blur",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [],
+   "text": "20% miss chance (concealment)."
+  },
+  {
+   "name": "Displacement",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [],
+   "text": "50% miss chance (total concealment for miss chance)."
+  },
+  {
+   "name": "Stoneskin",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "DR 10/adamantine until 10 points per caster level are absorbed (max 150)."
+  },
+  {
+   "name": "Fly",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Fly speed 60 ft. (good); bonus on Fly checks."
+  },
+  {
+   "name": "Freedom of Movement",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Ignore effects that impede movement; auto-escape grapples."
+  },
+  {
+   "name": "Resist Energy",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Energy resistance 10 (20 at CL 7, 30 at CL 11) against one energy type."
+  },
+  {
+   "name": "Protection from Energy",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Absorbs 12 points per caster level (max 120) of one energy type."
+  },
+  {
+   "name": "Invisibility",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Invisible until it attacks: +2 attack and target loses Dex to AC."
+  },
+  {
+   "name": "Greater Invisibility",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [],
+   "text": "Invisible for 1 round per level, even while attacking."
+  },
+  {
+   "name": "See Invisibility",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Sees invisible creatures."
+  },
+  {
+   "name": "Death Ward",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Immune to death effects and energy drain; +4 morale on saves vs. them."
+  },
+  {
+   "name": "Gravity Bow",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Arrows deal damage as one size larger."
+  },
+  {
+   "name": "Lead Blades",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Melee weapons deal damage as one size larger."
+  },
+  {
+   "name": "Bless Weapon",
+   "kind": "spell",
+   "preCombat": true,
+   "changes": [],
+   "text": "Weapon is good-aligned and auto-confirms crits vs. evil."
+  },
+  {
+   "name": "Bomber's Eye",
+   "kind": "spell",
+   "preCombat": false,
+   "changes": [
+    {
+     "target": "rattack",
+     "formula": "1",
+     "type": "untyped"
+    }
+   ],
+   "text": "Thrown weapons and bombs: +10 ft. range increment and +1 attack."
+  }
+ ],
+ "archetypes": [
+  {
+   "name": "Two-Handed Fighter",
+   "classId": "fighter",
+   "remove": [
+    "Bravery",
+    "Armor Training",
+    "Armor Mastery"
+   ],
+   "add": [
+    {
+     "level": 2,
+     "name": "Shattering Strike",
+     "text": "+1 on sunder attempts and damage against objects (+1 per four levels after 2nd)."
+    },
+    {
+     "level": 3,
+     "name": "Overhand Chop",
+     "text": "Single attacks with a two-handed weapon add double Strength bonus to damage."
+    },
+    {
+     "level": 7,
+     "name": "Backswing",
+     "text": "On a full attack with a two-handed weapon, add double Strength bonus on all attacks after the first."
+    },
+    {
+     "level": 11,
+     "name": "Piledriver",
+     "text": "After a single attack, free bull rush or trip attempt."
+    },
+    {
+     "level": 15,
+     "name": "Greater Power Attack",
+     "text": "Power Attack bonus damage increases to +200% for two-handed weapons."
+    },
+    {
+     "level": 19,
+     "name": "Devastating Blow",
+     "text": "Standard action attack that is automatically a critical threat."
+    }
+   ]
+  },
+  {
+   "name": "Archer",
+   "classId": "fighter",
+   "remove": [
+    "Bravery",
+    "Armor Training",
+    "Armor Mastery"
+   ],
+   "add": [
+    {
+     "level": 2,
+     "name": "Hawkeye",
+     "text": "+1 Perception and +5 ft. bow range increment (grows every four levels)."
+    },
+    {
+     "level": 3,
+     "name": "Trick Shot",
+     "text": "Bow combat maneuvers at range (disarm, feint, sunder; more at 7 and 11)."
+    },
+    {
+     "level": 5,
+     "name": "Expert Archer",
+     "text": "+1 attack and damage with bows (replaces weapon training 1)."
+    },
+    {
+     "level": 9,
+     "name": "Safe Shot",
+     "text": "Doesn't provoke attacks of opportunity when shooting."
+    },
+    {
+     "level": 13,
+     "name": "Evasive Archer",
+     "text": "+2 dodge AC against ranged attacks."
+    },
+    {
+     "level": 17,
+     "name": "Volley",
+     "text": "Full-round action: one attack against every creature in a 15-ft. radius."
+    },
+    {
+     "level": 19,
+     "name": "Ranged Defense",
+     "text": "DR 5 against ranged attacks; deflect arrows."
+    }
+   ]
+  },
+  {
+   "name": "Phalanx Soldier",
+   "classId": "fighter",
+   "remove": [
+    "Bravery",
+    "Armor Training",
+    "Armor Mastery"
+   ],
+   "add": [
+    {
+     "level": 2,
+     "name": "Stand Firm",
+     "text": "Bonus to CMD vs. bull rush, overrun, trip and on saves vs. trample (replaces bravery)."
+    },
+    {
+     "level": 3,
+     "name": "Phalanx Fighting",
+     "text": "Can use a polearm or spear one-handed while holding a shield."
+    },
+    {
+     "level": 5,
+     "name": "Ready Pike",
+     "text": "+1 attack and damage when bracing against a charge (grows)."
+    },
+    {
+     "level": 7,
+     "name": "Deft Shield",
+     "text": "Armor check penalty of shields reduced; shield bonus applies to adjacent allies on a total defense."
+    },
+    {
+     "level": 9,
+     "name": "Shield Ally",
+     "text": "Allies adjacent gain the shield's cover bonus."
+    },
+    {
+     "level": 15,
+     "name": "Irresistible Advance",
+     "text": "Bull rush or overrun with the shield as a standard action."
+    },
+    {
+     "level": 20,
+     "name": "Shield Wall",
+     "text": "DR 5/— while wielding a shield."
+    }
+   ]
+  },
+  {
+   "name": "Lore Warden",
+   "classId": "fighter",
+   "remove": [
+    "Armor Training",
+    "Armor Mastery"
+   ],
+   "add": [
+    {
+     "level": 2,
+     "name": "Martial Training",
+     "text": "Combat Expertise as a bonus feat regardless of Int; skill ranks."
+    },
+    {
+     "level": 3,
+     "name": "Maneuver Mastery",
+     "text": "+2 on one combat maneuver (more maneuvers and bonus every four levels)."
+    },
+    {
+     "level": 7,
+     "name": "Know Thy Enemy",
+     "text": "Knowledge check against a foe grants +2 attack and damage."
+    }
+   ]
+  },
+  {
+   "name": "Invulnerable Rager",
+   "classId": "barbarian",
+   "remove": [
+    "Uncanny Dodge",
+    "Improved Uncanny Dodge",
+    "Trap Sense",
+    "Damage Reduction"
+   ],
+   "add": [
+    {
+     "level": 2,
+     "name": "Invulnerability",
+     "text": "DR/— equal to half barbarian level; doubled against nonlethal damage."
+    },
+    {
+     "level": 3,
+     "name": "Extreme Endurance",
+     "text": "Inured to hot or cold climate; energy resistance 1 (grows every three levels)."
+    }
+   ]
+  },
+  {
+   "name": "Urban Barbarian",
+   "classId": "barbarian",
+   "remove": [
+    "Fast Movement",
+    "Rage",
+    "Trap Sense"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Crowd Control",
+     "text": "+1 attack and damage when adjacent to two or more enemies."
+    },
+    {
+     "level": 1,
+     "name": "Controlled Rage",
+     "text": "Rage grants +4 to Str, Dex or Con (split as wanted) and can end at will."
+    },
+    {
+     "level": 3,
+     "name": "Trap Sense (urban)",
+     "text": "Bonus against traps in urban settings."
+    }
+   ]
+  },
+  {
+   "name": "Titan Mauler",
+   "classId": "barbarian",
+   "remove": [
+    "Fast Movement",
+    "Uncanny Dodge",
+    "Improved Uncanny Dodge"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Big Game Hunter",
+     "text": "+1 attack and damage against Large or larger creatures."
+    },
+    {
+     "level": 2,
+     "name": "Jotungrip",
+     "text": "Wields a two-handed weapon in one hand with a -2 penalty."
+    },
+    {
+     "level": 5,
+     "name": "Massive Weapons",
+     "text": "Reduced penalty for oversized weapons."
+    }
+   ]
+  },
+  {
+   "name": "Zen Archer",
+   "classId": "monk",
+   "remove": [
+    "Stunning Fist",
+    "Flurry of Blows",
+    "Still Mind",
+    "Slow Fall",
+    "High Jump"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Zen Archery",
+     "text": "Uses Wisdom instead of Dexterity on ranged attack rolls."
+    },
+    {
+     "level": 1,
+     "name": "Flurry (bows)",
+     "text": "Flurry of blows only with a bow."
+    },
+    {
+     "level": 1,
+     "name": "Perfect Strike",
+     "text": "Roll twice on an attack, take the better result (limited uses)."
+    },
+    {
+     "level": 3,
+     "name": "Point Blank Master",
+     "text": "Doesn't provoke when shooting."
+    },
+    {
+     "level": 3,
+     "name": "Way of the Bow",
+     "text": "Weapon Focus and later Weapon Specialization with the bow."
+    },
+    {
+     "level": 5,
+     "name": "Reflexive Shot",
+     "text": "Attacks of opportunity with the bow."
+    },
+    {
+     "level": 9,
+     "name": "Trick Shot",
+     "text": "Ki: ignore cover and concealment."
+    }
+   ]
+  },
+  {
+   "name": "Sohei",
+   "classId": "monk",
+   "remove": [
+    "Stunning Fist",
+    "Still Mind"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Weapon Training (monk weapons)",
+     "text": "Light armor, flurry with a monk weapon, mounted flurry."
+    },
+    {
+     "level": 3,
+     "name": "Monastic Legionnaire",
+     "text": "Gains weapon training like a fighter."
+    }
+   ]
+  },
+  {
+   "name": "Divine Hunter",
+   "classId": "paladin",
+   "remove": [
+    "Divine Bond",
+    "Aura of Courage"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Precise Shot",
+     "text": "Gains Precise Shot as a bonus feat (Point-Blank Shot not required)."
+    },
+    {
+     "level": 3,
+     "name": "Distant Mercy",
+     "text": "Lay on hands and mercies at 30 ft. range."
+    },
+    {
+     "level": 5,
+     "name": "Divine Bond (ranged)",
+     "text": "Divine bond with a ranged weapon."
+    },
+    {
+     "level": 8,
+     "name": "Shared Precision",
+     "text": "Allies within 10 ft. ignore the penalty for shooting into melee."
+    }
+   ]
+  },
+  {
+   "name": "Oath of Vengeance",
+   "classId": "paladin",
+   "remove": [
+    "Aura of Courage",
+    "Aura of Resolve",
+    "Mercy"
+   ],
+   "add": [
+    {
+     "level": 3,
+     "name": "Extra Smite",
+     "text": "Additional uses of smite evil."
+    },
+    {
+     "level": 11,
+     "name": "Aura of Justice (vengeance)",
+     "text": "Shares smite with allies."
+    }
+   ]
+  },
+  {
+   "name": "Hospitaler",
+   "classId": "paladin",
+   "remove": [
+    "Smite Evil"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Channel Positive Energy",
+     "text": "Channels energy as a cleric of half level (uses lay on hands)."
+    },
+    {
+     "level": 4,
+     "name": "Reduced Smite",
+     "text": "Fewer smite evil uses."
+    }
+   ]
+  },
+  {
+   "name": "Skirmisher",
+   "classId": "ranger",
+   "remove": [
+    "Spells"
+   ],
+   "add": [
+    {
+     "level": 5,
+     "name": "Hunter's Tricks",
+     "text": "Swift-action tricks (Bolster Companion, Uncanny Senses, Distracting Attack…) usable 1/2 level + Wis times per day; one new trick every two levels."
+    }
+   ]
+  },
+  {
+   "name": "Trapper",
+   "classId": "ranger",
+   "remove": [
+    "Spells"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Trapfinding",
+     "text": "Half level on Perception to find traps and on Disable Device."
+    },
+    {
+     "level": 5,
+     "name": "Ranger Traps",
+     "text": "Snare and magical traps usable 1/2 level + Wis times per day."
+    }
+   ]
+  },
+  {
+   "name": "Knife Master",
+   "classId": "rogue",
+   "remove": [
+    "Trapfinding",
+    "Trap Sense",
+    "Danger Sense",
+    "Sneak Attack"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Hidden Blade",
+     "text": "Bonus on Sleight of Hand to hide light blades."
+    },
+    {
+     "level": 1,
+     "name": "Sneak Stab",
+     "text": "Sneak attack uses d8s with daggers, kerambits, kukris, punching daggers, starknives and swords cane."
+    },
+    {
+     "level": 3,
+     "name": "Blade Sense",
+     "text": "Dodge bonus to AC against light blades."
+    }
+   ]
+  },
+  {
+   "name": "Spy",
+   "classId": "rogue",
+   "remove": [
+    "Trapfinding",
+    "Trap Sense",
+    "Danger Sense"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Skilled Liar",
+     "text": "Bonus on Bluff to deceive (half level)."
+    },
+    {
+     "level": 3,
+     "name": "Poison Use",
+     "text": "Never risks poisoning itself when applying poison."
+    }
+   ]
+  },
+  {
+   "name": "Scout",
+   "classId": "rogue",
+   "remove": [
+    "Uncanny Dodge",
+    "Improved Uncanny Dodge"
+   ],
+   "add": [
+    {
+     "level": 4,
+     "name": "Scout's Charge",
+     "text": "Sneak attack against any foe after charging."
+    },
+    {
+     "level": 8,
+     "name": "Skirmisher",
+     "text": "Sneak attack against any foe after moving 10 ft."
+    }
+   ]
+  },
+  {
+   "name": "Thug",
+   "classId": "rogue",
+   "remove": [
+    "Trapfinding",
+    "Trap Sense",
+    "Danger Sense"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Frightening",
+     "text": "Demoralized targets stay shaken longer; frightened with high checks."
+    },
+    {
+     "level": 3,
+     "name": "Brutal Beating",
+     "text": "Sneak attack sickens the target."
+    }
+   ]
+  },
+  {
+   "name": "Sniper",
+   "classId": "slayer",
+   "remove": [
+    "Track",
+    "Stalker"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Accuracy",
+     "text": "Halves range increment penalties."
+    },
+    {
+     "level": 7,
+     "name": "Deadly Range",
+     "text": "Ranged sneak attacks up to 60 ft."
+    }
+   ]
+  },
+  {
+   "name": "Kensai",
+   "classId": "magus",
+   "remove": [
+    "Medium Armor",
+    "Heavy Armor",
+    "Spell Recall",
+    "Knowledge Pool",
+    "Improved Spell Recall"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Canny Defense",
+     "text": "Adds Intelligence bonus to AC when wearing no armor and wielding the chosen weapon."
+    },
+    {
+     "level": 1,
+     "name": "Kensai Weapon Focus",
+     "text": "Bonus Weapon Focus with the chosen weapon (take the Weapon Focus feat entry if your sheet needs it)."
+    },
+    {
+     "level": 1,
+     "name": "Diminished Spellcasting",
+     "text": "One fewer spell per day of each level."
+    },
+    {
+     "level": 4,
+     "name": "Perfect Strike",
+     "text": "Arcane pool: roll twice on an attack and take the better."
+    },
+    {
+     "level": 7,
+     "name": "Iaijutsu",
+     "text": "Draw the weapon as a free action; attacks of opportunity while flat-footed."
+    },
+    {
+     "level": 10,
+     "name": "Critical Perfection",
+     "text": "Weapon Focus feats add to critical confirmation."
+    },
+    {
+     "level": 16,
+     "name": "Iaijutsu Master",
+     "text": "Add Intelligence to initiative."
+    }
+   ]
+  },
+  {
+   "name": "Hexcrafter",
+   "classId": "magus",
+   "remove": [
+    "Spell Recall"
+   ],
+   "add": [
+    {
+     "level": 3,
+     "name": "Hex Magus",
+     "text": "Can select witch hexes as magus arcana."
+    },
+    {
+     "level": 4,
+     "name": "Hexcrafter Curses",
+     "text": "Curses added to the magus spell list."
+    }
+   ]
+  },
+  {
+   "name": "Bladebound",
+   "classId": "magus",
+   "remove": [
+    "Arcane Pool"
+   ],
+   "add": [
+    {
+     "level": 3,
+     "name": "Black Blade",
+     "text": "An intelligent black blade; reduced arcane pool."
+    }
+   ]
+  },
+  {
+   "name": "Grenadier",
+   "classId": "alchemist",
+   "remove": [
+    "Brew Potion",
+    "Throw Anything",
+    "Poison Resistance",
+    "Poison Immunity"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Alchemical Weapon",
+     "text": "Infuse a weapon or ammunition with a bomb or alchemical item as a move action."
+    },
+    {
+     "level": 1,
+     "name": "Martial Weapon Proficiency",
+     "text": "Proficient with one martial weapon."
+    },
+    {
+     "level": 2,
+     "name": "Precise Bombs",
+     "text": "Bonus discovery: Precise Bombs."
+    },
+    {
+     "level": 8,
+     "name": "Directed Blast",
+     "text": "Bombs can explode in a 20-ft. cone."
+    },
+    {
+     "level": 10,
+     "name": "Staggering Blast",
+     "text": "Bombs can stagger."
+    }
+   ]
+  },
+  {
+   "name": "Vivisectionist",
+   "classId": "alchemist",
+   "remove": [
+    "Bomb",
+    "Throw Anything"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Sneak Attack",
+     "text": "Sneak attack as a rogue of the same level (1d6 at 1st, +1d6 every two levels)."
+    },
+    {
+     "level": 2,
+     "name": "Torturer's Eye",
+     "text": "Bonus on Heal and Intimidate."
+    }
+   ]
+  },
+  {
+   "name": "Sanctified Slayer",
+   "classId": "inquisitor",
+   "remove": [
+    "Judgment",
+    "Second Judgment",
+    "Third Judgment"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Studied Target",
+     "text": "As the slayer ability (bonus vs. one foe)."
+    },
+    {
+     "level": 4,
+     "name": "Sneak Attack",
+     "text": "1d6 sneak attack at 4th level, +1d6 every three levels."
+    }
+   ]
+  },
+  {
+   "name": "Standard Bearer",
+   "classId": "cavalier",
+   "remove": [
+    "Tactician",
+    "Greater Tactician",
+    "Master Tactician"
+   ],
+   "add": [
+    {
+     "level": 1,
+     "name": "Banner",
+     "text": "Allies within 60 ft. gain +2 morale vs. fear and +1 attack on charges (grows)."
+    },
+    {
+     "level": 2,
+     "name": "Rallying Banner",
+     "text": "Swift action: allies reroll fear saves."
+    }
+   ]
+  }
+ ],
+ "companionTable": [
+  [
+   1,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  [
+   3,
+   1,
+   2,
+   1,
+   2
+  ],
+  [
+   4,
+   2,
+   2,
+   1,
+   2
+  ],
+  [
+   5,
+   3,
+   4,
+   2,
+   3
+  ],
+  [
+   6,
+   4,
+   4,
+   2,
+   3
+  ],
+  [
+   7,
+   4,
+   4,
+   2,
+   3
+  ],
+  [
+   8,
+   5,
+   6,
+   3,
+   4
+  ],
+  [
+   9,
+   6,
+   6,
+   3,
+   4
+  ],
+  [
+   10,
+   7,
+   6,
+   3,
+   4
+  ],
+  [
+   11,
+   7,
+   8,
+   4,
+   5
+  ],
+  [
+   12,
+   8,
+   8,
+   4,
+   5
+  ],
+  [
+   13,
+   9,
+   8,
+   4,
+   5
+  ],
+  [
+   14,
+   10,
+   10,
+   5,
+   6
+  ],
+  [
+   15,
+   10,
+   10,
+   5,
+   6
+  ],
+  [
+   16,
+   11,
+   10,
+   5,
+   6
+  ],
+  [
+   17,
+   12,
+   12,
+   6,
+   7
+  ],
+  [
+   18,
+   13,
+   12,
+   6,
+   7
+  ],
+  [
+   19,
+   13,
+   12,
+   6,
+   7
+  ],
+  [
+   20,
+   14,
+   14,
+   7,
+   7
+  ]
+ ],
+ "eidolonHD": [
+  1,
+  2,
+  3,
+  3,
+  4,
+  5,
+  6,
+  6,
+  7,
+  8,
+  9,
+  9,
+  10,
+  11,
+  12,
+  12,
+  13,
+  14,
+  15,
+  15
+ ],
+ "companions": {
+  "animal": {
+   "druid": {
+    "creature": [
+     "Wolf"
+    ],
+    "levelOffset": 0,
+    "label": "Animal Companion"
+   },
+   "ranger": {
+    "creature": [
+     "Wolf"
+    ],
+    "levelOffset": -3,
+    "label": "Animal Companion"
+   },
+   "cavalier": {
+    "creature": [
+     "Horse",
+     "Horse, Heavy",
+     "Heavy Horse"
+    ],
+    "levelOffset": 0,
+    "label": "Mount"
+   },
+   "samurai": {
+    "creature": [
+     "Horse",
+     "Horse, Heavy",
+     "Heavy Horse"
+    ],
+    "levelOffset": 0,
+    "label": "Mount"
+   }
+  },
+  "familiar": {
+   "wizard": {
+    "creature": [
+     "Raven",
+     "Cat",
+     "Toad"
+    ],
+    "label": "Familiar"
+   },
+   "witch": {
+    "creature": [
+     "Cat",
+     "Raven",
+     "Toad"
+    ],
+    "label": "Familiar"
+   },
+   "arcanist": {
+    "creature": [
+     "Raven",
+     "Cat"
+    ],
+    "label": "Familiar",
+    "onlyIf": "exploit:Familiar"
+   }
+  },
+  "eidolon": {
+   "summoner": {
+    "label": "Eidolon"
+   }
+  }
+ },
+ "eidolonBase": {
+  "str": 16,
+  "dex": 12,
+  "con": 13,
+  "int": 7,
+  "wis": 10,
+  "cha": 11
+ },
+ "summons": {
+  "Summon Monster I": [
+   "Dog",
+   "Eagle",
+   "Dire Rat"
+  ],
+  "Summon Monster II": [
+   "Wolf",
+   "Giant Centipede"
+  ],
+  "Summon Monster III": [
+   "Ape",
+   "Dire Bat",
+   "Leopard"
+  ],
+  "Summon Monster IV": [
+   "Lion",
+   "Giant Scorpion"
+  ],
+  "Summon Monster V": [
+   "Dire Lion",
+   "Ankylosaurus"
+  ],
+  "Summon Monster VI": [
+   "Elephant",
+   "Dire Tiger"
+  ],
+  "Summon Nature's Ally I": [
+   "Dire Rat",
+   "Eagle",
+   "Giant Frog"
+  ],
+  "Summon Nature's Ally II": [
+   "Wolf",
+   "Giant Frog"
+  ],
+  "Summon Nature's Ally III": [
+   "Leopard",
+   "Dire Bat"
+  ],
+  "Summon Nature's Ally IV": [
+   "Lion",
+   "Dire Wolf"
+  ],
+  "Summon Nature's Ally V": [
+   "Dire Lion",
+   "Woolly Rhinoceros"
+  ],
+  "Summon Nature's Ally VI": [
+   "Elephant",
+   "Dire Tiger"
+  ]
+ },
+ "monkUnarmed": {
+  "1": "1d6",
+  "4": "1d8",
+  "8": "1d10",
+  "12": "2d6",
+  "16": "2d8",
+  "20": "2d10"
+ },
+ "known": {
+  "fullSpont": [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    3,
+    1
+   ],
+   [
+    6,
+    4,
+    2
+   ],
+   [
+    7,
+    4,
+    2,
+    1
+   ],
+   [
+    7,
+    5,
+    3,
+    2
+   ],
+   [
+    8,
+    5,
+    3,
+    2,
+    1
+   ],
+   [
+    8,
+    5,
+    4,
+    3,
+    2
+   ],
+   [
+    9,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    3,
+    2
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    3,
+    2
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    2
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    2
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    2,
+    1
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    2
+   ],
+   [
+    9,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3
+   ]
+  ],
+  "six": [
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    4,
+    2
+   ],
+   [
+    6,
+    4,
+    3
+   ],
+   [
+    6,
+    4,
+    4
+   ],
+   [
+    6,
+    5,
+    4,
+    2
+   ],
+   [
+    6,
+    5,
+    4,
+    3
+   ],
+   [
+    6,
+    5,
+    4,
+    4
+   ],
+   [
+    6,
+    5,
+    5,
+    4,
+    2
+   ],
+   [
+    6,
+    6,
+    5,
+    4,
+    3
+   ],
+   [
+    6,
+    6,
+    5,
+    4,
+    4
+   ],
+   [
+    6,
+    6,
+    5,
+    5,
+    4,
+    2
+   ],
+   [
+    6,
+    6,
+    6,
+    5,
+    4,
+    3
+   ],
+   [
+    6,
+    6,
+    6,
+    5,
+    4,
+    4
+   ],
+   [
+    6,
+    6,
+    6,
+    5,
+    5,
+    4,
+    2
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    5,
+    4,
+    3
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    5,
+    4,
+    4
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    4
+   ],
+   [
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5
+   ]
+  ],
+  "four": [
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    3,
+    1
+   ],
+   [
+    0,
+    4,
+    2
+   ],
+   [
+    0,
+    4,
+    3
+   ],
+   [
+    0,
+    4,
+    3,
+    1
+   ],
+   [
+    0,
+    4,
+    4,
+    2
+   ],
+   [
+    0,
+    5,
+    4,
+    3
+   ],
+   [
+    0,
+    5,
+    4,
+    3,
+    1
+   ],
+   [
+    0,
+    5,
+    4,
+    4,
+    2
+   ],
+   [
+    0,
+    5,
+    5,
+    4,
+    3
+   ],
+   [
+    0,
+    6,
+    5,
+    4,
+    3
+   ],
+   [
+    0,
+    6,
+    5,
+    4,
+    4
+   ],
+   [
+    0,
+    6,
+    5,
+    5,
+    4
+   ],
+   [
+    0,
+    6,
+    6,
+    5,
+    4
+   ],
+   [
+    0,
+    6,
+    6,
+    5,
+    5
+   ]
+  ]
+ },
+ "consumables": {
+  "martial": [
+   {
+    "from": 1,
+    "spell": "Cure Light Wounds",
+    "type": "potion",
+    "count": "1+floor(L/4)"
+   },
+   {
+    "from": 6,
+    "spell": "Cure Moderate Wounds",
+    "type": "potion",
+    "count": "1+floor((L-6)/5)"
+   },
+   {
+    "from": 3,
+    "spell": "Bull's Strength",
+    "type": "potion",
+    "count": "1",
+    "for": [
+     "melee",
+     "tank"
+    ]
+   },
+   {
+    "from": 5,
+    "spell": "Fly",
+    "type": "potion",
+    "count": "1"
+   }
+  ],
+  "caster": [
+   {
+    "from": 1,
+    "spell": "Cure Light Wounds",
+    "type": "potion",
+    "count": "1"
+   },
+   {
+    "from": 3,
+    "keySpells": true,
+    "type": "scroll",
+    "count": "1+floor(L/6)"
+   },
+   {
+    "from": 5,
+    "keyLevel1": true,
+    "type": "wand",
+    "charges": "10+L"
+   }
+  ]
+ }
+}

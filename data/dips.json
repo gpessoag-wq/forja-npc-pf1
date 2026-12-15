@@ -1,0 +1,136 @@
+{
+"dips": [
+{
+"dip": "fighter",
+"levels": 1,
+"for": [
+"melee",
+"tank",
+"ranged"
+],
+"rating": "green",
+"note": "A bonus combat feat, heavy armor and every martial weapon for one level."
+},
+{
+"dip": "fighter",
+"levels": 2,
+"for": [
+"melee",
+"tank",
+"ranged"
+],
+"rating": "green",
+"note": "Two bonus combat feats; good for feat-hungry builds."
+},
+{
+"dip": "barbarian",
+"levels": 1,
+"for": [
+"melee",
+"tank"
+],
+"rating": "blue",
+"note": "Rage (+Str, +Con) and fast movement. Not for lawful characters (monk, paladin)."
+},
+{
+"dip": "monk",
+"levels": 1,
+"for": [
+"melee",
+"skirmisher"
+],
+"rating": "green",
+"needs": [
+"wis"
+],
+"note": "Wisdom to AC, three good saves, Improved Unarmed Strike and a bonus feat. Lawful only; no armor for the AC bonus."
+},
+{
+"dip": "paladin",
+"levels": 2,
+"for": [
+"melee",
+"tank",
+"support"
+],
+"rating": "blue",
+"needs": [
+"cha"
+],
+"note": "Divine grace: Charisma to every save. Lawful good only."
+},
+{
+"dip": "oracle",
+"levels": 1,
+"for": [
+"melee",
+"tank",
+"support"
+],
+"rating": "green",
+"needs": [
+"cha"
+],
+"note": "A revelation and a curse; some revelations add Charisma to AC or initiative."
+},
+{
+"dip": "cleric",
+"levels": 1,
+"for": [
+"support",
+"melee"
+],
+"rating": "green",
+"needs": [
+"wis"
+],
+"note": "Two domain powers, channel energy and orisons."
+},
+{
+"dip": "rogue",
+"levels": 2,
+"for": [
+"skirmisher",
+"utility",
+"face"
+],
+"rating": "green",
+"note": "Sneak attack, trapfinding and a rogue talent; more skills."
+},
+{
+"dip": "ranger",
+"levels": 2,
+"for": [
+"ranged",
+"skirmisher"
+],
+"rating": "green",
+"note": "Favored enemy, track and a combat style feat without prerequisites."
+},
+{
+"dip": "inquisitor",
+"levels": 1,
+"for": [
+"face",
+"utility"
+],
+"rating": "orange",
+"needs": [
+"wis"
+],
+"note": "Wisdom to Intimidate and Sense Motive, monster lore, orisons."
+}
+],
+"noDip": [
+"wizard",
+"cleric",
+"druid",
+"sorcerer",
+"witch",
+"oracle",
+"arcanist",
+"shaman",
+"psychic"
+],
+"noDipNote": "Full casters rarely dip: every level without spellcasting delays their next spell level."
+}

@@ -1,0 +1,351 @@
+[
+ {
+  "id": "human",
+  "name": "Human",
+  "compendiumName": [
+   "Human"
+  ],
+  "flexible": true,
+  "bonusFeat": true,
+  "bonusSkill": true,
+  "size": "med",
+  "vision": "normal",
+  "note": "Bonus feat, +1 skill rank per level"
+ },
+ {
+  "id": "half-elf",
+  "name": "Half-Elf",
+  "compendiumName": [
+   "Half-Elf"
+  ],
+  "flexible": true,
+  "size": "med",
+  "vision": "lowlight",
+  "note": "Free Skill Focus, Multitalented"
+ },
+ {
+  "id": "half-orc",
+  "name": "Half-Orc",
+  "compendiumName": [
+   "Half-Orc"
+  ],
+  "flexible": true,
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Orc ferocity, darkvision"
+ },
+ {
+  "id": "elf",
+  "name": "Elf",
+  "compendiumName": [
+   "Elf"
+  ],
+  "mods": {
+   "dex": 2,
+   "int": 2,
+   "con": -2
+  },
+  "size": "med",
+  "vision": "lowlight",
+  "note": "Elven magic, low-light vision"
+ },
+ {
+  "id": "dwarf",
+  "name": "Dwarf",
+  "compendiumName": [
+   "Dwarf"
+  ],
+  "mods": {
+   "con": 2,
+   "wis": 2,
+   "cha": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Stability, resistant to poison and magic"
+ },
+ {
+  "id": "halfling",
+  "name": "Halfling",
+  "compendiumName": [
+   "Halfling"
+  ],
+  "mods": {
+   "dex": 2,
+   "cha": 2,
+   "str": -2
+  },
+  "size": "sm",
+  "vision": "normal",
+  "note": "Small, lucky"
+ },
+ {
+  "id": "gnome",
+  "name": "Gnome",
+  "compendiumName": [
+   "Gnome"
+  ],
+  "mods": {
+   "con": 2,
+   "cha": 2,
+   "str": -2
+  },
+  "size": "sm",
+  "vision": "lowlight",
+  "note": "Small, illusion magic"
+ },
+ {
+  "id": "aasimar",
+  "name": "Aasimar",
+  "compendiumName": [
+   "Aasimar"
+  ],
+  "mods": {
+   "wis": 2,
+   "cha": 2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Celestial heritage"
+ },
+ {
+  "id": "tiefling",
+  "name": "Tiefling",
+  "compendiumName": [
+   "Tiefling"
+  ],
+  "mods": {
+   "dex": 2,
+   "int": 2,
+   "cha": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Fiendish heritage"
+ },
+ {
+  "id": "orc",
+  "name": "Orc",
+  "compendiumName": [
+   "Orc"
+  ],
+  "mods": {
+   "str": 4,
+   "int": -2,
+   "wis": -2,
+   "cha": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Light sensitivity"
+ },
+ {
+  "id": "hobgoblin",
+  "name": "Hobgoblin",
+  "compendiumName": [
+   "Hobgoblin"
+  ],
+  "mods": {
+   "dex": 2,
+   "con": 2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Sneaky, no penalty"
+ },
+ {
+  "id": "kitsune",
+  "name": "Kitsune",
+  "compendiumName": [
+   "Kitsune"
+  ],
+  "mods": {
+   "dex": 2,
+   "cha": 2,
+   "str": -2
+  },
+  "size": "med",
+  "vision": "lowlight",
+  "note": "Shapechanger, enchantment magic"
+ },
+ {
+  "id": "tengu",
+  "name": "Tengu",
+  "compendiumName": [
+   "Tengu"
+  ],
+  "mods": {
+   "dex": 2,
+   "wis": 2,
+   "con": -2
+  },
+  "size": "med",
+  "vision": "lowlight",
+  "note": "Swordtrained, beak"
+ },
+ {
+  "id": "ifrit",
+  "name": "Ifrit",
+  "compendiumName": [
+   "Ifrit"
+  ],
+  "mods": {
+   "dex": 2,
+   "cha": 2,
+   "wis": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Fire affinity"
+ },
+ {
+  "id": "oread",
+  "name": "Oread",
+  "compendiumName": [
+   "Oread"
+  ],
+  "mods": {
+   "str": 2,
+   "wis": 2,
+   "cha": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Earth affinity"
+ },
+ {
+  "id": "sylph",
+  "name": "Sylph",
+  "compendiumName": [
+   "Sylph"
+  ],
+  "mods": {
+   "dex": 2,
+   "int": 2,
+   "con": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Air affinity"
+ },
+ {
+  "id": "undine",
+  "name": "Undine",
+  "compendiumName": [
+   "Undine"
+  ],
+  "mods": {
+   "dex": 2,
+   "wis": 2,
+   "str": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Water affinity, swim"
+ },
+ {
+  "id": "dhampir",
+  "name": "Dhampir",
+  "compendiumName": [
+   "Dhampir"
+  ],
+  "mods": {
+   "dex": 2,
+   "cha": 2,
+   "con": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Negative energy affinity"
+ },
+ {
+  "id": "catfolk",
+  "name": "Catfolk",
+  "compendiumName": [
+   "Catfolk"
+  ],
+  "mods": {
+   "dex": 2,
+   "cha": 2,
+   "wis": -2
+  },
+  "size": "med",
+  "vision": "lowlight",
+  "note": "Agile, stealthy"
+ },
+ {
+  "id": "goblin",
+  "name": "Goblin",
+  "compendiumName": [
+   "Goblin"
+  ],
+  "mods": {
+   "dex": 4,
+   "str": -2,
+   "cha": -2
+  },
+  "size": "sm",
+  "vision": "darkvision",
+  "note": "Small, fast"
+ },
+ {
+  "id": "kobold",
+  "name": "Kobold",
+  "compendiumName": [
+   "Kobold"
+  ],
+  "mods": {
+   "dex": 2,
+   "str": -4,
+   "con": -2
+  },
+  "size": "sm",
+  "vision": "darkvision",
+  "note": "Natural armor, trapmakers"
+ },
+ {
+  "id": "ratfolk",
+  "name": "Ratfolk",
+  "compendiumName": [
+   "Ratfolk"
+  ],
+  "mods": {
+   "dex": 2,
+   "int": 2,
+   "str": -2
+  },
+  "size": "sm",
+  "vision": "darkvision",
+  "note": "Small, swarming"
+ },
+ {
+  "id": "samsaran",
+  "name": "Samsaran",
+  "compendiumName": [
+   "Samsaran"
+  ],
+  "mods": {
+   "int": 2,
+   "wis": 2,
+   "con": -2
+  },
+  "size": "med",
+  "vision": "lowlight",
+  "note": "Borrows spells from other lists"
+ },
+ {
+  "id": "changeling",
+  "name": "Changeling",
+  "compendiumName": [
+   "Changeling"
+  ],
+  "mods": {
+   "wis": 2,
+   "cha": 2,
+   "con": -2
+  },
+  "size": "med",
+  "vision": "darkvision",
+  "note": "Hag-born, claws"
+ }
+]

@@ -1,0 +1,1438 @@
+{
+"Improved Initiative": {
+"rating": "blue",
+"roles": [
+"all"
+],
+"note": "Acting first wins fights, for anyone."
+},
+"Toughness": {
+"rating": "green",
+"roles": [
+"all"
+],
+"note": "Solid hit points, especially at low level."
+},
+"Iron Will": {
+"rating": "green",
+"roles": [
+"all"
+],
+"note": "Shores up the save that ends fights (domination, fear)."
+},
+"Lightning Reflexes": {
+"rating": "green",
+"roles": [
+"all"
+],
+"note": ""
+},
+"Great Fortitude": {
+"rating": "green",
+"roles": [
+"all"
+],
+"note": ""
+},
+"Extra Traits": {
+"rating": "blue",
+"roles": [
+"all"
+],
+"note": "Two traits are worth more than most feats."
+},
+"Fleet": {
+"rating": "green",
+"roles": [
+"skirmisher",
+"melee",
+"tank"
+],
+"note": "More speed, more full attacks."
+},
+"Combat Reflexes": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": "More attacks of opportunity."
+},
+"Dodge": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": "+1 AC, gateway to mobility feats."
+},
+"Skill Focus": {
+"rating": "orange",
+"roles": [
+"utility",
+"face"
+],
+"note": "Only for skill-based builds or prerequisites."
+},
+"Alertness": {
+"rating": "orange",
+"roles": [
+"utility"
+],
+"note": ""
+},
+"Endurance": {
+"rating": "red",
+"roles": [
+"all"
+],
+"note": "Mostly a prerequisite."
+},
+"Run": {
+"rating": "red",
+"roles": [
+"all"
+],
+"note": ""
+},
+"Diehard": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Blind-Fight": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": "Situational but saves lives against invisibility."
+},
+"Power Attack": {
+"rating": "gold",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Core damage feat of any two-handed or strength fighter."
+},
+"Furious Focus": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Power Attack without the first-hit penalty."
+},
+"Weapon Focus": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"ranged",
+"skirmisher"
+],
+"note": "+1 to hit; gateway to many feats."
+},
+"Weapon Specialization": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"ranged"
+],
+"note": ""
+},
+"Greater Weapon Focus": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank",
+"ranged"
+],
+"note": ""
+},
+"Improved Critical": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Great with 18–20 weapons."
+},
+"Critical Focus": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Gateway to critical feats."
+},
+"Cleave": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Only when enemies crowd you."
+},
+"Great Cleave": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Vital Strike": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": "For builds that move a lot or have huge dice."
+},
+"Improved Vital Strike": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Step Up": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Keeps enemies from walking away."
+},
+"Following Step": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Step Up and Strike": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Lunge": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Extra reach when you need it."
+},
+"Combat Expertise": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": "Mostly a prerequisite."
+},
+"Improved Trip": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Trip builds only."
+},
+"Greater Trip": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Trip builds: free attacks of opportunity."
+},
+"Improved Bull Rush": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Improved Disarm": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Improved Sunder": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Improved Overrun": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Dazing Assault": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Daze on hit from BAB +11."
+},
+"Cornugon Smash": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Free Intimidate with Power Attack."
+},
+"Intimidating Prowess": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank",
+"face"
+],
+"note": "Strength to Intimidate."
+},
+"Dazzling Display": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"face"
+],
+"note": "Area demoralize."
+},
+"Shatter Defenses": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Shaken enemies become flat-footed."
+},
+"Hurtful": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Enforcer": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Free demoralize on nonlethal hits."
+},
+"Two-Weapon Fighting": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": "Two-weapon builds only."
+},
+"Double Slice": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": ""
+},
+"Improved Two-Weapon Fighting": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": ""
+},
+"Greater Two-Weapon Fighting": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": ""
+},
+"Two-Weapon Rend": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": ""
+},
+"Bodyguard": {
+"rating": "green",
+"roles": [
+"support",
+"tank"
+],
+"note": "Protects an ally with your attacks of opportunity."
+},
+"In Harm's Way": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Stand Still": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": "Stops enemies at your feet."
+},
+"Combat Patrol": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Paired Opportunists": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Disruptive": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Casters near you struggle."
+},
+"Spellbreaker": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Antagonize": {
+"rating": "blue",
+"roles": [
+"tank",
+"face"
+],
+"note": "Forces enemies to come to you."
+},
+"Mounted Combat": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Mounted builds only.",
+"classes": [
+"cavalier",
+"samurai",
+"paladin"
+]
+},
+"Ride-By Attack": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Mounted builds only.",
+"classes": [
+"cavalier",
+"samurai",
+"paladin"
+]
+},
+"Spirited Charge": {
+"rating": "gold",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Mounted charge damage, mounted builds only.",
+"classes": [
+"cavalier",
+"samurai",
+"paladin"
+]
+},
+"Trample": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": "",
+"classes": [
+"cavalier",
+"samurai",
+"paladin"
+]
+},
+"Unseat": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": "",
+"classes": [
+"cavalier",
+"samurai",
+"paladin"
+]
+},
+"Shield Focus": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Improved Shield Bash": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": "Shield and two-weapon fighting together."
+},
+"Shield Slam": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Shield Master": {
+"rating": "blue",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Bashing Finish": {
+"rating": "green",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Saving Shield": {
+"rating": "green",
+"roles": [
+"support",
+"tank"
+],
+"note": ""
+},
+"Missile Shield": {
+"rating": "orange",
+"roles": [
+"tank"
+],
+"note": ""
+},
+"Arcane Strike": {
+"rating": "green",
+"roles": [
+"melee"
+],
+"note": "Cheap damage for arcane casters who fight.",
+"caster": true
+},
+"Outflank": {
+"rating": "green",
+"roles": [
+"melee",
+"tank",
+"skirmisher"
+],
+"note": "Teamwork with flanking allies."
+},
+"Precise Strike": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Boon Companion": {
+"rating": "blue",
+"roles": [
+"support",
+"melee",
+"tank"
+],
+"note": "Full-strength animal companion or familiar.",
+"classes": [
+"druid",
+"ranger",
+"cavalier",
+"samurai",
+"paladin",
+"hunter",
+"wizard",
+"witch",
+"arcanist",
+"sorcerer"
+]
+},
+"Natural Spell": {
+"rating": "gold",
+"roles": [
+"controller",
+"caster"
+],
+"note": "Casting while wild shaped.",
+"classes": [
+"druid",
+"shaman",
+"hunter"
+]
+},
+"Pushing Assault": {
+"rating": "green",
+"roles": [
+"melee",
+"tank"
+],
+"note": ""
+},
+"Raging Vitality": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Barbarians only.",
+"classes": [
+"barbarian",
+"bloodrager"
+]
+},
+"Weapon Finesse": {
+"rating": "gold",
+"roles": [
+"skirmisher"
+],
+"note": "Dexterity to hit with light weapons."
+},
+"Dervish Dance": {
+"rating": "gold",
+"roles": [
+"skirmisher"
+],
+"note": "Dexterity to damage with a scimitar.",
+"classes": [
+"bard",
+"skald",
+"magus",
+"ranger",
+"slayer",
+"rogue",
+"fighter",
+"inquisitor",
+"investigator",
+"swashbuckler",
+"monk"
+]
+},
+"Slashing Grace": {
+"rating": "blue",
+"roles": [
+"skirmisher"
+],
+"note": "Dexterity to damage."
+},
+"Fencing Grace": {
+"rating": "blue",
+"roles": [
+"skirmisher"
+],
+"note": "Dexterity to damage with a rapier."
+},
+"Piranha Strike": {
+"rating": "blue",
+"roles": [
+"skirmisher"
+],
+"note": "Power Attack for finesse weapons."
+},
+"Agile Maneuvers": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Mobility": {
+"rating": "orange",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Spring Attack": {
+"rating": "orange",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Wind Stance": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Lightning Stance": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Improved Feint": {
+"rating": "green",
+"roles": [
+"skirmisher",
+"face"
+],
+"note": ""
+},
+"Greater Feint": {
+"rating": "green",
+"roles": [
+"skirmisher",
+"face"
+],
+"note": ""
+},
+"Quick Draw": {
+"rating": "green",
+"roles": [
+"skirmisher",
+"ranged"
+],
+"note": ""
+},
+"Nimble Moves": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Acrobatic Steps": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Deceitful": {
+"rating": "green",
+"roles": [
+"face",
+"skirmisher"
+],
+"note": ""
+},
+"Stealthy": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Acrobatic": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Persuasive": {
+"rating": "green",
+"roles": [
+"face"
+],
+"note": ""
+},
+"Weapon Versatility": {
+"rating": "orange",
+"roles": [
+"skirmisher"
+],
+"note": ""
+},
+"Point-Blank Shot": {
+"rating": "gold",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Precise Shot": {
+"rating": "gold",
+"roles": [
+"ranged"
+],
+"note": "No penalty for shooting into melee."
+},
+"Rapid Shot": {
+"rating": "gold",
+"roles": [
+"ranged"
+],
+"note": "One more arrow each round."
+},
+"Deadly Aim": {
+"rating": "blue",
+"roles": [
+"ranged"
+],
+"note": "Power Attack for ranged."
+},
+"Manyshot": {
+"rating": "gold",
+"roles": [
+"ranged"
+],
+"note": "Two arrows with the first attack."
+},
+"Clustered Shots": {
+"rating": "blue",
+"roles": [
+"ranged"
+],
+"note": "Beats damage reduction."
+},
+"Improved Precise Shot": {
+"rating": "blue",
+"roles": [
+"ranged"
+],
+"note": "Ignores cover and concealment."
+},
+"Point-Blank Master": {
+"rating": "green",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Snap Shot": {
+"rating": "green",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Improved Snap Shot": {
+"rating": "green",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Focused Shot": {
+"rating": "green",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Far Shot": {
+"rating": "orange",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Shot on the Run": {
+"rating": "orange",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Rapid Reload": {
+"rating": "green",
+"roles": [
+"ranged"
+],
+"note": "Crossbows and firearms only."
+},
+"Crossbow Mastery": {
+"rating": "green",
+"roles": [
+"ranged"
+],
+"note": "Crossbows only."
+},
+"Pinpoint Targeting": {
+"rating": "orange",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Parting Shot": {
+"rating": "orange",
+"roles": [
+"ranged"
+],
+"note": ""
+},
+"Spell Focus": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "Better DCs for your main school.",
+"caster": true
+},
+"Greater Spell Focus": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Spell Penetration": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller"
+],
+"note": "Beats spell resistance.",
+"caster": true
+},
+"Greater Spell Penetration": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Extend Spell": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller",
+"support"
+],
+"note": "Double-duration buffs cheaply.",
+"caster": true
+},
+"Quicken Spell": {
+"rating": "gold",
+"roles": [
+"caster",
+"controller"
+],
+"note": "Two spells a round.",
+"caster": true
+},
+"Empower Spell": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Maximize Spell": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Persistent Spell": {
+"rating": "blue",
+"roles": [
+"controller"
+],
+"note": "Enemies save twice.",
+"caster": true
+},
+"Dazing Spell": {
+"rating": "gold",
+"roles": [
+"controller"
+],
+"note": "Damage spells that also daze.",
+"caster": true
+},
+"Heighten Spell": {
+"rating": "orange",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Silent Spell": {
+"rating": "orange",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Still Spell": {
+"rating": "orange",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Reach Spell": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"caster": true
+},
+"Selective Spell": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller"
+],
+"note": "Area spells that spare allies.",
+"caster": true
+},
+"Intensified Spell": {
+"rating": "green",
+"roles": [
+"caster"
+],
+"note": "Blasters only.",
+"caster": true
+},
+"Spell Specialization": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Varisian Tattoo": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Magical Lineage": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Spell Perfection": {
+"rating": "gold",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Craft Wondrous Item": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller",
+"support",
+"utility"
+],
+"note": "Your gear at half price.",
+"caster": true
+},
+"Scribe Scroll": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Craft Wand": {
+"rating": "green",
+"roles": [
+"caster",
+"controller",
+"support"
+],
+"note": "",
+"caster": true
+},
+"Craft Magic Arms and Armor": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"caster": true
+},
+"Brew Potion": {
+"rating": "orange",
+"roles": [
+"support"
+],
+"note": "",
+"caster": true
+},
+"Combat Casting": {
+"rating": "orange",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Improved Familiar": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"classes": [
+"wizard",
+"witch",
+"arcanist",
+"sorcerer"
+]
+},
+"Augment Summoning": {
+"rating": "gold",
+"roles": [
+"caster",
+"controller",
+"support"
+],
+"note": "Summoners and conjurers only.",
+"caster": true,
+"classes": [
+"summoner",
+"wizard",
+"cleric",
+"druid",
+"shaman",
+"arcanist",
+"sorcerer",
+"oracle",
+"witch",
+"hunter"
+]
+},
+"Superior Summoning": {
+"rating": "blue",
+"roles": [
+"support",
+"caster"
+],
+"note": "",
+"caster": true,
+"classes": [
+"summoner",
+"wizard",
+"cleric",
+"druid",
+"shaman",
+"arcanist",
+"sorcerer",
+"oracle",
+"witch",
+"hunter"
+]
+},
+"Spell Mastery": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Preferred Spell": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Eschew Materials": {
+"rating": "orange",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"caster": true
+},
+"Elemental Focus": {
+"rating": "green",
+"roles": [
+"caster"
+],
+"note": "",
+"caster": true
+},
+"Greater Elemental Focus": {
+"rating": "green",
+"roles": [
+"caster"
+],
+"note": "",
+"caster": true
+},
+"Extra Hex": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller",
+"support"
+],
+"note": "Witches and hex users.",
+"classes": [
+"witch",
+"shaman"
+]
+},
+"Accursed Hex": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"classes": [
+"witch",
+"shaman"
+]
+},
+"Split Hex": {
+"rating": "green",
+"roles": [
+"caster",
+"controller"
+],
+"note": "",
+"classes": [
+"witch",
+"shaman"
+]
+},
+"Extra Revelation": {
+"rating": "blue",
+"roles": [
+"caster",
+"controller",
+"support"
+],
+"note": "Oracles.",
+"classes": [
+"oracle"
+]
+},
+"Extra Rage Power": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Barbarians.",
+"classes": [
+"barbarian",
+"bloodrager"
+]
+},
+"Extra Arcana": {
+"rating": "blue",
+"roles": [
+"melee",
+"tank"
+],
+"note": "Magi.",
+"classes": [
+"magus"
+]
+},
+"Extra Ki": {
+"rating": "green",
+"roles": [
+"skirmisher"
+],
+"note": "",
+"classes": [
+"monk"
+]
+},
+"Extra Performance": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"classes": [
+"bard",
+"skald"
+]
+},
+"Lingering Performance": {
+"rating": "blue",
+"roles": [
+"support"
+],
+"note": "Bards: performance lasts longer.",
+"classes": [
+"bard",
+"skald"
+]
+},
+"Extra Channel": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"classes": [
+"cleric",
+"paladin",
+"warpriest",
+"oracle"
+]
+},
+"Selective Channeling": {
+"rating": "blue",
+"roles": [
+"support"
+],
+"note": "Heal allies without healing enemies.",
+"classes": [
+"cleric",
+"paladin",
+"warpriest",
+"oracle"
+]
+},
+"Quick Channel": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"classes": [
+"cleric",
+"paladin",
+"warpriest",
+"oracle"
+]
+},
+"Extra Mercy": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"classes": [
+"paladin"
+]
+},
+"Extra Lay On Hands": {
+"rating": "green",
+"roles": [
+"support"
+],
+"note": "",
+"classes": [
+"paladin"
+]
+},
+"Extra Rage": {
+"rating": "orange",
+"roles": [
+"melee",
+"tank"
+],
+"note": "",
+"classes": [
+"barbarian",
+"bloodrager"
+]
+}
+}

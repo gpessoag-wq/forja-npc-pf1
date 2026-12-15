@@ -1,0 +1,338 @@
+{
+ "names": {
+  "human": {
+   "first": [
+    "Aldric",
+    "Bryn",
+    "Cassia",
+    "Doran",
+    "Elsbeth",
+    "Fenwick",
+    "Garrick",
+    "Hesper",
+    "Ilsa",
+    "Joren",
+    "Kestrel",
+    "Lorne",
+    "Mira",
+    "Nolan",
+    "Odessa",
+    "Perrin",
+    "Quilla",
+    "Rowan",
+    "Sabine",
+    "Tobin",
+    "Ulric",
+    "Vesna",
+    "Wendel",
+    "Yara",
+    "Zane",
+    "Marta",
+    "Corin",
+    "Talia",
+    "Edric",
+    "Rosalind"
+   ],
+   "last": [
+    "Ashford",
+    "Blackwood",
+    "Crane",
+    "Dunmore",
+    "Ember",
+    "Fairweather",
+    "Graves",
+    "Holloway",
+    "Ironside",
+    "Kettle",
+    "Lark",
+    "Marsh",
+    "Northcott",
+    "Oakes",
+    "Pell",
+    "Quarry",
+    "Redfern",
+    "Stone",
+    "Thorne",
+    "Vale"
+   ]
+  },
+  "elf": {
+   "first": [
+    "Aelith",
+    "Caladrel",
+    "Elorin",
+    "Faelar",
+    "Ilyana",
+    "Lirael",
+    "Meriel",
+    "Naeris",
+    "Sylvar",
+    "Thalion",
+    "Vaeri",
+    "Ysolde",
+    "Arannis",
+    "Liadon",
+    "Seraphel"
+   ],
+   "last": [
+    "Moonwhisper",
+    "Silverleaf",
+    "Dawnstrider",
+    "Starbloom",
+    "Nightbreeze",
+    "Willowmere",
+    "Sunshadow",
+    "Mistvale"
+   ]
+  },
+  "dwarf": {
+   "first": [
+    "Borin",
+    "Dagna",
+    "Durgan",
+    "Helga",
+    "Korgrim",
+    "Morna",
+    "Rurik",
+    "Thora",
+    "Brumli",
+    "Gunnhild",
+    "Orsik",
+    "Vistra"
+   ],
+   "last": [
+    "Ironfist",
+    "Stonebeard",
+    "Deepdelver",
+    "Hammerfall",
+    "Coppervein",
+    "Granitehelm",
+    "Forgeheart",
+    "Ambermantle"
+   ]
+  },
+  "halfling": {
+   "first": [
+    "Bilda",
+    "Cottar",
+    "Daisy",
+    "Fennick",
+    "Merry",
+    "Pip",
+    "Rosie",
+    "Tobias",
+    "Wren",
+    "Milo",
+    "Poppy",
+    "Seldon"
+   ],
+   "last": [
+    "Brushgather",
+    "Goodbarrel",
+    "Greenbottle",
+    "Tealeaf",
+    "Underbough",
+    "Applewhistle",
+    "Quickfoot"
+   ]
+  },
+  "gnome": {
+   "first": [
+    "Bimble",
+    "Fizzwick",
+    "Glim",
+    "Nissa",
+    "Orla",
+    "Pockle",
+    "Tinka",
+    "Zook",
+    "Wizzle",
+    "Filbin"
+   ],
+   "last": [
+    "Cogsworth",
+    "Fizzlebang",
+    "Gearspin",
+    "Sparkletoe",
+    "Tumblebrook",
+    "Whistlewick"
+   ]
+  },
+  "orc": {
+   "first": [
+    "Grask",
+    "Hurga",
+    "Krull",
+    "Mogra",
+    "Ragash",
+    "Shagra",
+    "Thokk",
+    "Urzul",
+    "Vrek",
+    "Zogra",
+    "Barak",
+    "Gorza"
+   ],
+   "last": [
+    "Skullcleaver",
+    "Bloodtusk",
+    "Ironjaw",
+    "Bonegnaw",
+    "Ashfang",
+    "Gutripper"
+   ]
+  },
+  "goblin": {
+   "first": [
+    "Snik",
+    "Grizzle",
+    "Murk",
+    "Pogo",
+    "Rikkit",
+    "Skab",
+    "Tizz",
+    "Vex",
+    "Zib",
+    "Nogg"
+   ],
+   "last": [
+    "Firestarter",
+    "Toejam",
+    "Rustgrin",
+    "Burnbelly",
+    "Mudscuttle"
+   ]
+  },
+  "planar": {
+   "first": [
+    "Azrael",
+    "Caelum",
+    "Ishara",
+    "Lucan",
+    "Morrigan",
+    "Nyx",
+    "Seraphine",
+    "Vesper",
+    "Zariel",
+    "Oriel",
+    "Malachai",
+    "Sable"
+   ],
+   "last": [
+    "Brightwing",
+    "Duskborn",
+    "Emberveil",
+    "Hallowmere",
+    "Nightglass",
+    "Sorrowind"
+   ]
+  },
+  "beast": {
+   "first": [
+    "Kira",
+    "Tamsin",
+    "Ryo",
+    "Sora",
+    "Haku",
+    "Mika",
+    "Ren",
+    "Yuki",
+    "Tavi",
+    "Shin"
+   ],
+   "last": [
+    "Swiftclaw",
+    "Quillfeather",
+    "Moonpaw",
+    "Silvertail",
+    "Ravenwing"
+   ]
+  }
+ },
+ "group": {
+  "human": "human",
+  "half-elf": "elf",
+  "elf": "elf",
+  "dwarf": "dwarf",
+  "halfling": "halfling",
+  "gnome": "gnome",
+  "half-orc": "orc",
+  "orc": "orc",
+  "hobgoblin": "goblin",
+  "goblin": "goblin",
+  "kobold": "goblin",
+  "aasimar": "planar",
+  "tiefling": "planar",
+  "ifrit": "planar",
+  "oread": "planar",
+  "sylph": "planar",
+  "undine": "planar",
+  "dhampir": "planar",
+  "changeling": "planar",
+  "samsaran": "planar",
+  "kitsune": "beast",
+  "tengu": "beast",
+  "catfolk": "beast",
+  "ratfolk": "beast"
+ },
+ "appearance": {
+  "build": [
+   "lean",
+   "stocky",
+   "towering",
+   "wiry",
+   "heavyset",
+   "graceful",
+   "gaunt",
+   "broad-shouldered",
+   "compact",
+   "lanky"
+  ],
+  "hair": [
+   "close-cropped black hair",
+   "a wild red mane",
+   "silver braids",
+   "a shaved head",
+   "greasy brown locks",
+   "a neat grey beard",
+   "sun-bleached hair",
+   "a long dark ponytail",
+   "thinning white hair",
+   "a crown of tight curls"
+  ],
+  "eyes": [
+   "piercing blue eyes",
+   "tired grey eyes",
+   "warm brown eyes",
+   "mismatched eyes",
+   "narrowed green eyes",
+   "unblinking amber eyes",
+   "kind hazel eyes",
+   "cold black eyes"
+  ],
+  "feature": [
+   "a jagged scar across the cheek",
+   "a missing ear",
+   "ink-stained fingers",
+   "a nervous twitch",
+   "an old burn on one hand",
+   "a tattoo of a coiled serpent",
+   "a gold tooth",
+   "a perpetual smirk",
+   "a limp from an old wound",
+   "a booming laugh"
+  ],
+  "demeanor": [
+   "speaks softly and watches everything",
+   "laughs too loudly",
+   "never stops fidgeting",
+   "is unfailingly polite",
+   "treats everyone with suspicion",
+   "hums old battle songs",
+   "quotes scripture constantly",
+   "bargains over everything",
+   "is calm to the point of eeriness",
+   "boasts about past glories"
+  ]
+ }
+}
