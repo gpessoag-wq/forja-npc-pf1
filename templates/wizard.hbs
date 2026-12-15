@@ -1,0 +1,415 @@
+<div class="forge">
+  <header class="forge-top">
+    <div class="forge-title"><i class="fas fa-hammer"></i> {{#if isPC}}Hero Forge{{else}}NPC Forge{{/if}}</div>
+    <div class="forge-modes">
+      <a class="mode {{#if detailed}}active{{/if}}" data-action="mode" data-mode="detailed" title="Step by step, every choice explained"><i class="fas fa-list-ol"></i> Detailed</a>
+      <a class="mode {{#if quick}}active{{/if}}" data-action="mode" data-mode="quick" title="One screen: premade or class, race and build"><i class="fas fa-bolt"></i> Quick</a>
+      <a class="mode {{#if surpriseMode}}active{{/if}}" data-action="mode" data-mode="surprise" title="Roll a whole character for a role"><i class="fas fa-dice-d20"></i> Surprise</a>
+    </div>
+    <div class="forge-header-line">{{header}}</div>
+    <div class="forge-tools">
+      <a data-action="toggle-learning" title="Apprentice mode (explanations)" class="{{#if learning}}on{{/if}}"><i class="fas fa-graduation-cap"></i></a>
+      <a data-action="manager" title="Guides & builds"><i class="fas fa-book"></i></a>
+      <a data-action="reset" title="Start over (clears every choice)"><i class="fas fa-rotate-left"></i></a>
+    </div>
+  </header>
+
+{{!-- ============================================================ QUICK MODE --}}
+{{#if quick}}
+  <div class="forge-quick">
+    <section class="forge-body">
+{{#if npcTools}}
+      <h2 class="forge-h"><i class="fas fa-scroll"></i> Pick a premade…</h2>
+      <nav class="forge-chips">{{#each themes}}<a class="chip {{#if active}}active{{/if}}" data-action="theme" data-theme="{{key}}">{{label}}</a>{{/each}}
+        <input type="search" class="premade-search" data-field="premadeSearch" value="{{s.premadeSearch}}" placeholder="Search premades…">
+        {{#if premadesHidden}}<span class="small muted">{{premadesHidden}} premade(s) hidden — they don't fit the role "{{roleLabel}}".</span>{{/if}}</nav>
+      <div class="forge-premades">
+        {{#each premades}}
+        <div class="premade {{#if selected}}selected{{/if}}" data-action="premade" data-id="{{id}}">
+          <div class="premade-name">{{name}}{{#if adapted}} <span class="seal mini adapted" title="Uses a class adapted from D&D 3.5"><i class="fas fa-right-left"></i></span>{{/if}}</div>
+          <div class="premade-meta">{{raceName}} {{className}} · lvl {{levels.[0]}}–{{levels.[1]}}</div>
+          <div class="premade-blurb">{{blurb}}</div>
+        </div>
+        {{else}}<p class="hint">No premade matches. Clear the search or pick another theme.</p>
+        {{/each}}
+      </div>
+      {{#if premadeSel}}
+      <div class="premade-details">
+        <h2 class="forge-h"><i class="fas fa-pen-to-square"></i> Your {{premadeSel.name}} <span class="small muted">— {{premadeSel.className}} · {{premadeSel.roleLabel}}</span></h2>
+        <div class="grid4">
+          <label>Name <span class="inline-input"><input type="text" data-field="name" value="{{s.name}}" placeholder="{{premadeSel.name}}"><a data-action="random-name" title="Random name & look"><i class="fas fa-dice"></i></a></span></label>
+          <label>Race<select data-field="raceId">{{#each premadeRaces}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}{{tag}} — {{rating.label}}</option>{{/each}}</select></label>
+          <label>Character level <input type="number" min="1" max="20" data-field="level" data-dtype="Number" value="{{s.level}}"></label>
+          <label>or target CR <input type="number" min="0" max="19" data-field="crTarget" value="{{s.crTarget}}" placeholder="CR {{crLabel}}"></label>
+          {{#if packOptions.length}}<label>Gear pack<select data-field="gearPack">{{#if s.gearManual}}<option value="" selected>Edited by hand</option>{{/if}}{{#each packOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} — {{totalText}}</option>{{/each}}</select></label>{{/if}}
+          <label>Actor type<select data-field="actorType"><option value="npc" {{#if (forgeEq s.actorType "npc")}}selected{{/if}}>NPC</option><option value="character" {{#if (forgeEq s.actorType "character")}}selected{{/if}}>Player character</option></select></label>
+          <label>Destination<select data-field="destination">{{#each destinations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+          <label>Appearance <input type="text" data-field="appearance" value="{{s.appearance}}" placeholder="optional"></label>
+        </div>
+        <p class="hint">{{#if s.name}}Forged as <strong>{{s.name}}</strong>.{{else}}No name: forged as <strong>{{premadeSel.name}}</strong>, and each token gets a random adjective ("Grumpy {{premadeSel.name}}") so a group is easy to tell apart.{{/if}}
+          Suggested levels {{premadeSel.levels.[0]}}–{{premadeSel.levels.[1]}}{{#unless premadeSel.inRange}} <span class="warn">(you picked {{s.level}}; it still works)</span>{{/unless}}.</p>
+      </div>
+      {{/if}}
+{{/if}}
+      {{#if premadeSel}}<details class="roll-own"><summary class="forge-h"><i class="fas fa-sliders"></i> Change class, build or role</summary>{{else}}
+      <h2 class="forge-h"><i class="fas fa-sliders"></i> {{#if npcTools}}…or roll your own{{else}}Build your hero{{/if}}</h2>{{/if}}
+      <div class="grid4">
+        <label>Role<select data-field="role"><option value="">any</option>{{#each roles}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        <label>Class<select data-field="classId"><option value="">—</option>
+          {{#if classesOther.length}}<optgroup label="Fits the role">{{/if}}{{#each classesFit}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}{{#if classesOther.length}}</optgroup>
+          <optgroup label="Other classes">{{#each classesOther}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</optgroup>{{/if}}</select></label>
+        <label>Race<select data-field="raceId">{{#each racesList}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} ({{rating.label}})</option>{{/each}}</select></label>
+        <label>Build<select data-field="buildId"><option value="">Free build (guide picks)</option>{{#each buildsList}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{#unless fits}}(other role) {{/unless}}{{name}}{{#if saved}} ★{{/if}}</option>{{/each}}</select></label>
+        <label>Character level <input type="number" min="1" max="20" data-field="level" data-dtype="Number" value="{{s.level}}"></label>
+        {{#if npcTools}}<label>or target CR <input type="number" min="0" max="19" data-field="crTarget" value="{{s.crTarget}}" placeholder="CR {{crLabel}}"></label>{{/if}}
+        <label>Name <span class="inline-input"><input type="text" data-field="name" value="{{s.name}}"><a data-action="random-name" title="Random name & look"><i class="fas fa-dice"></i></a></span></label>
+        {{#if packOptions.length}}<label>Gear pack<select data-field="gearPack">{{#if s.gearManual}}<option value="" selected>Edited by hand</option>{{/if}}{{#each packOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} — {{totalText}}</option>{{/each}}</select></label>{{/if}}
+        {{#if npcTools}}<label>Destination<select data-field="destination">{{#each destinations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        <label>Actor type<select data-field="actorType"><option value="npc" {{#if (forgeEq s.actorType "npc")}}selected{{/if}}>NPC</option><option value="character" {{#if (forgeEq s.actorType "character")}}selected{{/if}}>Player character</option></select></label>{{/if}}
+      </div>
+      {{#if premadeSel}}</details>{{/if}}
+      {{#if timelinePreview}}
+      <h2 class="forge-h"><i class="fas fa-timeline"></i> Level by level <span class="small muted">— click a choice to swap it</span></h2>
+      <ol class="forge-mini-timeline">
+        {{#each timelinePreview}}<li><span class="lvl">{{level}}</span> {{#each slots}}<a class="chip pick {{#if locked}}locked{{/if}}" data-slot="{{id}}" data-label="{{label}} (level {{../level}})" title="{{label}} — click to change">{{#if locked}}<i class="fas fa-lock"></i> {{/if}}{{name}}</a> {{/each}}{{#if increase}}<span class="small">+1 {{increase}}</span>{{/if}} {{#if spike}}<span class="spike"><i class="fas fa-bolt"></i> {{spike}}</span>{{/if}}</li>{{/each}}
+      </ol>
+      {{/if}}
+    </section>
+    <aside class="forge-side">
+      {{> "modules/forja-npc-pf1/templates/build-card.hbs" card=buildCard freeBuild=freeBuild}}
+      {{#if summary}}{{> "modules/forja-npc-pf1/templates/summary.hbs" summary=summary s=s}}{{/if}}
+      {{#if plan}}
+      {{#if missing}}<p class="warn"><i class="fas fa-triangle-exclamation"></i> {{missing}} item(s) not found in your compendiums. <a data-action="fix-missing">Fix them in Detailed › Forge</a>, or forge now with placeholders.</p>{{/if}}
+      <div class="forge-buttons">
+        <button class="forge-go" data-action="forge"><i class="fas fa-hammer"></i> Forge!</button>
+      </div>
+{{#if npcTools}}
+      <div class="forge-group">
+        <input type="number" min="2" max="20" data-field="groupCount" data-dtype="Number" value="{{s.groupCount}}" title="How many NPCs">
+        <label class="inline" title="Each member gets slightly different feats and choices"><input type="checkbox" data-field="groupVary" {{#if s.groupVary}}checked{{/if}}> vary feats</label>
+        <button data-action="forge-group"><i class="fas fa-people-group"></i> Forge a group</button>
+      </div>
+      {{/if}}
+      {{else}}
+      <p class="hint">Pick a premade or a class to see the build.</p>
+      {{/if}}
+    </aside>
+  </div>
+{{/if}}
+
+{{!-- ============================================================ SURPRISE MODE --}}
+{{#if surpriseMode}}
+  <div class="forge-quick">
+    <section class="forge-body">
+      <h2 class="forge-h"><i class="fas fa-dice-d20"></i> Surprise me</h2>
+      <p class="hint">Pick a role and a level, then roll. The forge chooses a class, a build, a race, the feats and class choices, a gear pack, a name and a look. Roll again until you like it, or keep the class or race you already have.</p>
+      <div class="grid4">
+        <label>Role<select data-field="role"><option value="">any</option>{{#each roles}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        <label>Character level <input type="number" min="1" max="20" data-field="level" data-dtype="Number" value="{{s.level}}"></label>
+        {{#if npcTools}}<label>or target CR <input type="number" min="0" max="19" data-field="crTarget" value="{{s.crTarget}}" placeholder="CR {{crLabel}}"></label>
+        <label>Actor type<select data-field="actorType"><option value="npc" {{#if (forgeEq s.actorType "npc")}}selected{{/if}}>NPC</option><option value="character" {{#if (forgeEq s.actorType "character")}}selected{{/if}}>Player character</option></select></label>{{/if}}
+      </div>
+      <div class="surprise-keep">
+        <label class="inline"><input type="checkbox" data-field="surpriseKeepClass" {{#if s.surpriseKeepClass}}checked{{/if}} {{#unless cls}}disabled{{/unless}}> Keep the class{{#if cls}} ({{cls.name}}){{/if}}</label>
+        <label class="inline"><input type="checkbox" data-field="surpriseKeepRace" {{#if s.surpriseKeepRace}}checked{{/if}} {{#unless race}}disabled{{/unless}}> Keep the race{{#if race}} ({{race.name}}){{/if}}</label>
+      </div>
+      <div class="surprise-roll"><button class="forge-go big" data-action="surprise"><i class="fas fa-dice-d20"></i> {{#if plan}}Roll again{{else}}Roll!{{/if}}</button></div>
+      {{#if plan}}
+      <div class="surprise-result">
+        <h3>{{s.name}}</h3>
+        <div class="small">{{header}}</div>
+        {{#if s.surpriseLog.length}}<div class="tags">{{#each s.surpriseLog}}<span class="tag ok">{{this}}</span>{{/each}}</div>{{/if}}
+        {{#if s.appearance}}<p class="small muted">{{s.appearance}}</p>{{/if}}
+        <p class="small"><a data-action="mode" data-mode="detailed"><i class="fas fa-list-ol"></i> Fine-tune it in Detailed mode</a> — everything rolled here stays.</p>
+      </div>
+      {{/if}}
+    </section>
+    <aside class="forge-side">
+      {{> "modules/forja-npc-pf1/templates/build-card.hbs" card=buildCard freeBuild=freeBuild}}
+      {{#if summary}}{{> "modules/forja-npc-pf1/templates/summary.hbs" summary=summary s=s}}{{/if}}
+      {{#if plan}}
+      {{#if packOptions.length}}<label>Gear pack<select data-field="gearPack">{{#each packOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} — {{totalText}}</option>{{/each}}</select></label>{{/if}}
+      {{#if npcTools}}<label>Destination<select data-field="destination">{{#each destinations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}
+      {{#if missing}}<p class="warn"><i class="fas fa-triangle-exclamation"></i> {{missing}} item(s) not found in your compendiums. <a data-action="fix-missing">Fix them in Detailed › Forge</a>, or forge now with placeholders.</p>{{/if}}
+      <div class="forge-buttons"><button class="forge-go" data-action="forge"><i class="fas fa-hammer"></i> Forge!</button></div>
+      {{else}}
+      <p class="hint side-empty"><i class="fas fa-dice-d20"></i> Roll to see who comes out of the forge.</p>
+      {{/if}}
+    </aside>
+  </div>
+{{/if}}
+
+{{!-- ============================================================ DETAILED MODE --}}
+{{#if detailed}}
+  <nav class="forge-steps">
+    {{#each steps}}<a class="forge-step {{#if active}}active{{/if}} {{#if done}}done{{/if}}" data-action="goto" data-index="{{index}}"><i class="fas {{icon}}"></i> {{label}}</a>{{/each}}
+  </nav>
+  {{#if learning}}<div class="forge-tip"><i class="fas fa-graduation-cap"></i> {{tip}}</div>{{/if}}
+  <div class="forge-detailed">
+  <section class="forge-body">
+
+  {{#if step.concept}}
+    <h2 class="forge-h">Concept</h2>
+    <div class="grid3">
+      <label>Name <span class="inline-input"><input type="text" data-field="name" value="{{s.name}}"><a data-action="random-name" title="Random name & look"><i class="fas fa-dice"></i></a></span></label>
+      <label>Character level <input type="number" min="1" max="20" data-field="level" data-dtype="Number" value="{{s.level}}"></label>
+      {{#if npcTools}}<label>or target CR <input type="number" min="0" max="19" data-field="crTarget" value="{{s.crTarget}}" placeholder="CR {{crLabel}}"></label>{{/if}}
+      <label>Ability score method<select data-field="method">{{#each methods}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      {{#if isCustomPB}}<label>Point-buy budget <input type="number" min="0" max="102" data-field="pbBudget" data-dtype="Number" value="{{s.pbBudget}}"></label>{{/if}}
+      <label>Hit points<select data-field="hpMode">{{#each hpModes}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      {{#if favoredOptions}}<label>Favored class<select data-field="favoredClass">{{#each favoredOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}
+      <label>Favored class bonus<select data-field="favored">
+        <option value="hp" {{#if (forgeEq s.favored "hp")}}selected{{/if}}>+1 hit point per level</option>
+        <option value="skill" {{#if (forgeEq s.favored "skill")}}selected{{/if}}>+1 skill rank per level</option>
+        <option value="none" {{#if (forgeEq s.favored "none")}}selected{{/if}}>None</option></select></label>
+      {{#if npcTools}}<label>Actor type<select data-field="actorType"><option value="npc" {{#if (forgeEq s.actorType "npc")}}selected{{/if}}>NPC</option><option value="character" {{#if (forgeEq s.actorType "character")}}selected{{/if}}>Player character</option></select></label>{{/if}}
+      <label>Folder<select data-field="folder"><option value="">—</option>{{#each folders}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      <label class="inline"><input type="checkbox" data-field="featTax" {{#if s.featTax}}checked{{/if}}> Feat-tax house rule <a href="{{featTaxUrl}}" target="_blank"><i class="fas fa-up-right-from-square"></i></a></label>
+    </div>
+    <h3>Role</h3>
+    <div class="forge-roles">{{#each roles}}<label class="role {{#if selected}}selected{{/if}}"><input type="radio" name="role" data-field="role" value="{{key}}" {{#if selected}}checked{{/if}}><i class="fas {{icon}}"></i> {{label}}</label>{{/each}}</div>
+    <label class="full">Concept<textarea data-field="concept" rows="2">{{s.concept}}</textarea></label>
+    <label class="full">Appearance<textarea data-field="appearance" rows="2">{{s.appearance}}</textarea></label>
+  {{/if}}
+
+  {{#if step.class}}
+    <h2 class="forge-h">Class <span class="small muted">— click a card to choose it, click it again to continue</span></h2>
+    {{#if s.role}}<p class="hint">Showing classes for <strong>{{roleLabel}}</strong>.
+      <a data-action="show-all-classes">{{#if s.showAllClasses}}Show only matching classes{{else}}Show all classes ({{hiddenClasses}} more){{/if}}</a></p>{{/if}}
+    <div class="cards">
+      {{#each classList}}
+      <div class="card {{#if selected}}selected{{/if}}" data-action="select-class" data-id="{{id}}">
+        <h3>{{name}} {{#if match}}<i class="fas fa-star star" title="Fits your role"></i>{{/if}}</h3>
+        <div class="tags">{{#each roleTags}}<span class="tag {{#if current}}ok{{/if}}"><i class="fas {{icon}}"></i> {{label}}</span>{{/each}}</div>
+        <div class="small">{{casterLabel}} · {{nBuilds}} build(s){{#if ../s.role}} for this role{{/if}}</div>
+        {{#if guides.length}}<div class="small muted" title="{{#each guides}}{{this}}&#10;{{/each}}"><i class="fas fa-book-open"></i> {{guides.length}} guide(s)</div>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if step.race}}
+    <h2 class="forge-h">Race <span class="small muted">— click again to continue</span></h2>
+    <div class="seal-list">
+      {{#each raceList}}
+      <div class="seal-row {{#if selected}}selected{{/if}}" data-action="select-race" data-id="{{id}}">
+        <span class="seal r-{{badge.key}}" title="{{badge.desc}}"><i class="fas {{badge.icon}}"></i> {{badge.label}}</span>
+        <strong>{{name}}</strong><span class="small">{{modsText}}</span>
+        <span class="small muted">{{why}}{{#unless fromGuide}} <i class="fas fa-calculator" title="estimated"></i>{{/unless}}<br><em>{{note}}</em></span>
+        {{#if inBuilds}}<span class="tag ok">{{inBuilds}} build(s)</span>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if step.build}}
+    <h2 class="forge-h">Build <span class="small muted">— click again to continue</span></h2>
+    {{#if noBuildForRole}}<p class="warn"><i class="fas fa-circle-info"></i> No ready build of this class is a {{roleLabel}}; showing all builds. The free build still follows the guides.</p>
+    {{else}}{{#if s.role}}<p class="hint">Showing builds for <strong>{{roleLabel}}</strong>.
+      <a data-action="show-all-builds">{{#if s.showAllBuilds}}Show only matching builds{{else}}Show all builds{{#if hiddenBuilds}} ({{hiddenBuilds}} more){{/if}}{{/if}}</a></p>{{/if}}{{/if}}
+    {{#if showBuildFilters}}<div class="build-filters">
+      {{#each buildFilters}}<a class="chip {{#if active}}on{{/if}}" data-action="build-filter" data-id="{{id}}">{{label}} <span class="n">{{n}}</span></a>{{/each}}
+      <input type="search" data-field="buildSearch" value="{{s.buildSearch}}" placeholder="Search builds…">
+    </div>{{/if}}
+    <div class="cards wide">
+      {{#each buildList}}
+      <div class="card build {{#if selected}}selected{{/if}}" data-action="select-build" data-id="{{id}}">
+        <h3><i class="fas {{roleIcon}}"></i> {{name}} <span class="stars" title="Difficulty to run">{{stars}}</span>{{#if adapted}} <span class="seal mini adapted" title="Uses a class adapted from D&D 3.5 (not official)"><i class="fas fa-right-left"></i> 3.5 → PF1</span>{{/if}}</h3>
+        {{#if progressionText}}<div class="small"><i class="fas fa-layer-group"></i> {{progressionText}}</div>{{/if}}
+        <div class="tags"><span class="tag">{{roleLabel}}</span>{{#if archetype}}<span class="tag arch">{{archetype}}</span>{{/if}}{{#if roleMatch}}<span class="tag ok">role ✔</span>{{/if}}{{#if raceMatch}}<span class="tag ok">race ✔</span>{{/if}}{{#if _saved}}<span class="tag">your build</span>{{/if}}</div>
+        <p class="concept">{{concept}}</p>
+        <ol class="engine">{{#each engine}}<li>{{this}}</li>{{/each}}</ol>
+        <div class="small"><strong>Best races:</strong> {{racesText}}</div>
+        {{#if credit}}<div class="small muted credit"><i class="fas fa-feather"></i> {{credit}}</div>{{/if}}
+      </div>
+      {{/each}}
+      <div class="card build {{#if freeSelected}}selected{{/if}}" data-action="select-build" data-id="">
+        <h3><i class="fas fa-wand-magic-sparkles"></i> Free build</h3>
+        <p class="concept">No fixed plan: every slot gets the best-rated valid pick from the guides.</p>
+      </div>
+    </div>
+    {{#if dips.list.length}}
+    <h3><i class="fas fa-shuffle"></i> Suggested dips <span class="small muted">— a few levels of another class (added from level 2; change it on the Timeline)</span></h3>
+    <div class="dip-list">{{#each dips.list}}
+      <div class="dip"><span class="seal mini r-{{badge.key}}">{{badge.label}}</span> <strong>{{name}} {{levels}}</strong> <span class="small">{{note}}</span>
+        {{#if applied}}<button data-action="remove-dip" data-id="{{dip}}"><i class="fas fa-xmark"></i> Remove</button>{{else}}<button data-action="add-dip" data-id="{{dip}}" data-levels="{{levels}}" data-at="2"><i class="fas fa-plus"></i> Add</button>{{/if}}</div>{{/each}}</div>
+    {{else}}{{#if dips.note}}<p class="hint"><i class="fas fa-shuffle"></i> {{dips.note}}</p>{{/if}}{{/if}}
+    {{#if archetypes.length}}
+    <h3>Archetype</h3>
+    <select data-field="archetype"><option value="">— none —</option>{{#each archetypes}}<option value="{{name}}" {{#if selected}}selected{{/if}}>[{{badge.label}}] {{name}}{{#if applied}} ✔{{/if}} — {{note}}</option>{{/each}}</select>
+    <p class="hint">✔ = applied automatically (replaced class features are swapped). Others are recorded in the biography only.</p>
+    {{/if}}
+  {{/if}}
+
+  {{#if step.abilities}}
+    <h2 class="forge-h">Ability Scores</h2>
+    <div class="toolbar"><button data-action="auto-abilities"><i class="fas fa-wand-magic-sparkles"></i> Assign by build priority</button>
+      {{#if pb}}<span class="pill {{#if pb.over}}bad{{/if}}">Points spent {{pb.cost}} / {{pb.budget}}</span>{{/if}}</div>
+    <table class="forge-table">
+      <thead><tr><th>Ability score</th><th>Guide rating</th><th>Build priority</th><th>Base score</th><th>Racial</th><th>Level increases</th><th>Total</th><th>Modifier</th></tr></thead>
+      <tbody>{{#each abilRows}}<tr>
+        <td title="{{label}}"><strong>{{name}}</strong></td><td><span class="seal r-{{rating.key}}">{{rating.label}}</span></td><td>{{prio}}</td>
+        <td><input type="number" min="3" max="20" data-field="base.{{key}}" data-dtype="Number" value="{{base}}"></td>
+        <td>{{racial}}</td><td>{{inc}}</td><td><strong>{{total}}</strong></td><td>{{mod}}</td></tr>{{/each}}</tbody>
+    </table>
+    {{#if racialSlots}}<div class="pick-row racial"><strong>Racial modifiers</strong> <span class="small muted">house rule: any ability score, each to a different one</span>
+      {{#each racialSlots}}<label class="inline"><span class="pill {{#if bad}}bad{{/if}}">{{value}}</span><select data-racial="{{i}}">{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/each}}
+      <a data-action="auto-racial" title="Bonuses to the build's key ability scores, penalties where they hurt least"><i class="fas fa-wand-magic-sparkles"></i> optimize</a>
+      {{#if racialDupe}}<span class="warn small">Each modifier must go to a different ability score.</span>{{/if}}</div>{{/if}}
+    {{#if isFlex}}<label>Racial +2 (any one ability score) goes to<select data-field="flexAbility">{{#each flexOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+    <p class="hint">The +1 ability score increases at 4th, 8th, 12th, 16th and 20th level are chosen on the Timeline.</p>
+  {{/if}}
+
+  {{#if step.timeline}}
+    <h2 class="forge-h">Timeline <a class="small" data-action="unlock-all" title="Let the forge recalculate every choice you locked"><i class="fas fa-lock-open"></i> unlock all</a></h2>
+    {{#each pickRows}}
+    <div class="pick-row"><strong>{{label}}</strong>
+      {{#each slots}}<input type="text" readonly class="pickable" data-pick="{{../key}}" data-i="{{i}}" value="{{value}}" placeholder="choose…">{{/each}}
+    </div>
+    {{/each}}
+    <div class="pick-row"><strong>Traits</strong>{{#each traitRows}}<input type="text" readonly class="pickable" data-trait="{{i}}" value="{{name}}" placeholder="choose…"><span class="seal r-{{badge.key}}" title="{{why}}">{{badge.label}}</span>{{/each}}</div>
+    <p class="hint"><i class="fas fa-hand-pointer"></i> Click any choice to see every valid alternative for that level, rated by the guides. Your picks are locked <i class="fas fa-lock"></i> and the rest of the timeline adapts.</p>
+    {{#if storyClasses.length}}<div class="story-box">{{#each storyClasses}}
+      <label class="inline" title="{{text}}"><input type="checkbox" data-action="story-ok" data-id="{{id}}" {{#if ok}}checked{{/if}} {{#if freed}}disabled{{/if}}>
+        <strong>{{name}}</strong>: meets the requirements that aren't rules <span class="small muted">({{text}})</span></label>{{/each}}</div>{{/if}}
+    <ol class="timeline">
+      {{#each levels}}
+      <li class="tl-level {{#if hasSpike}}spike{{/if}}">
+        <div class="tl-badge">{{level}}</div>
+        <div class="tl-body">
+          <div class="tl-class"><select data-level-class="{{level}}" class="{{#if changedClass}}changed{{/if}}" title="Class taken at this level">{{#each classChoices}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <span class="class-tag">{{classTag}}</span>{{#if adapted}} <span class="seal mini adapted" title="Adapted from D&D 3.5 by NPC Forge (not official)"><i class="fas fa-right-left"></i> 3.5 → PF1</span>{{/if}}
+            {{#if changedClass}}<i class="fas fa-lock small" title="Your choice"></i>{{/if}}
+            {{#each advances}}<span class="chip feature" title="Spellcasting advances"><i class="fas fa-wand-sparkles"></i> +1 {{this}} caster level</span>{{/each}}</div>
+          <div class="tl-head"><span title="Hit points gained"><i class="fas fa-heart"></i> {{hpText}}</span> <span title="Base attack bonus"><i class="fas fa-crosshairs"></i> +{{bab}}</span>
+            {{#if (forgeEq ../s.hpMode "roll")}}<a data-action="reroll-hp" data-level="{{level}}" title="Reroll"><i class="fas fa-dice"></i></a>{{/if}}
+            {{#each spikes}}<span class="spike-chip {{#if auto}}auto{{/if}}"><i class="fas fa-bolt"></i> {{text}}</span>{{/each}}</div>
+          {{#each feats}}
+          <div class="tl-row">
+            <span class="tl-label">{{label}}</span>
+            <input type="text" readonly class="pickable" data-slot="{{id}}" data-label="{{label}} (level {{../level}})" value="{{name}}" placeholder="choose…">
+            <span class="seal r-{{badge.key}}" title="{{why}}"><i class="fas {{badge.icon}}"></i> {{badge.label}}</span>
+            {{#if locked}}<a data-action="unlock" data-slot="{{id}}" title="Your choice — click to unlock"><i class="fas fa-lock"></i></a>{{else}}<span class="src" title="{{reason}}">{{src}}{{#if forName}} for {{forName}}{{/if}} <i class="fas fa-circle-question"></i></span>{{/if}}
+          </div>
+          {{#if @root.learning}}<div class="tl-why"><i class="fas fa-lightbulb"></i> {{reason}}</div>{{/if}}
+          {{/each}}
+          {{#each options}}
+          <div class="tl-row opt">
+            <span class="tl-label">{{label}}</span>
+            <input type="text" readonly class="pickable" data-slot="{{id}}" data-label="{{label}} (level {{../level}})" value="{{name}}" placeholder="choose…">
+            <span class="seal r-{{badge.key}}" title="{{why}}"><i class="fas {{badge.icon}}"></i> {{badge.label}}</span>
+            {{#if locked}}<a data-action="unlock" data-slot="{{id}}" title="Your choice — click to unlock"><i class="fas fa-lock"></i></a>{{else}}<span class="src" title="{{reason}}">{{src}} <i class="fas fa-circle-question"></i></span>{{/if}}
+          </div>
+          {{#if @root.learning}}<div class="tl-why"><i class="fas fa-lightbulb"></i> {{reason}}</div>{{/if}}
+          {{/each}}
+          {{#if incOptions}}<div class="tl-row inc"><span class="tl-label">Ability score +1</span><select data-increase="{{level}}">{{#each incOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>{{/if}}
+          {{#if free.length}}<div class="tl-chips">{{#each free}}<span class="chip free" title="{{why}}"><i class="fas fa-gift"></i> {{name}}</span>{{/each}}</div>{{/if}}
+          {{#if features.length}}<div class="tl-chips">{{#each features}}<span class="chip feature"><i class="fas fa-shield"></i> {{name}}</span>{{/each}}</div>{{/if}}
+          {{#each warnings}}<div class="warn small"><i class="fas fa-triangle-exclamation"></i> {{this}}</div>{{/each}}
+        </div>
+      </li>
+      {{/each}}
+    </ol>
+  {{/if}}
+
+  {{#if step.skills}}
+    <h2 class="forge-h">Skills</h2>
+    <div class="toolbar"><button data-action="auto-skills"><i class="fas fa-wand-magic-sparkles"></i> Assign ranks by build</button><button data-action="clear-skills"><i class="fas fa-eraser"></i> Clear all ranks</button>
+      <span class="pill {{#if skillOver}}bad{{/if}}">Ranks spent {{skillUsed}} / {{skillTotal}}</span><span class="small muted">max {{s.level}} ranks per skill (character level)</span></div>
+    <table class="forge-table">
+      <thead><tr><th>Skill</th><th>Ability</th><th>Class skill</th><th>Ranks</th><th>Total</th></tr></thead>
+      <tbody>{{#each skillRows}}<tr class="{{#if suggested}}suggested{{/if}}">
+        <td>{{label}} {{#if suggested}}<i class="fas fa-star small" title="Build priority"></i>{{/if}}</td><td class="small">{{abil}}</td><td>{{#if isClass}}<i class="fas fa-check"></i>{{/if}}</td>
+        <td><input type="number" min="0" max="20" data-skill="{{key}}" value="{{rank}}" class="{{#if over}}bad{{/if}}"></td><td>{{bonus}}</td></tr>{{/each}}</tbody>
+    </table>
+  {{/if}}
+
+  {{#if step.spells}}
+    <h2 class="forge-h">Spells</h2>
+    <div class="toolbar"><button data-action="auto-spells"><i class="fas fa-wand-magic-sparkles"></i> Back to the build's spells</button></div>
+    {{#each books}}
+    {{#if title}}<h3><i class="fas fa-book-open"></i> {{title}}</h3>{{/if}}
+    <p class="small">{{casterText}}</p>
+    {{#each spellLevels}}
+    <fieldset class="spell-level"><legend>{{label}} — {{count}} chosen{{#if cap}} (spells known: {{cap}}){{/if}}</legend>
+      <div class="spell-grid">{{#each rows}}<label class="spell" title="{{why}}"><input type="checkbox" data-book="{{../book}}" data-spell-level="{{../level}}" data-spell-name="{{name}}" {{#if checked}}checked{{/if}}><span class="seal r-{{badge.key}}">{{badge.label}}</span> {{name}}</label>{{/each}}</div>
+      <input type="text" class="full" data-book="{{book}}" data-spell-extra="{{level}}" value="{{extra}}" placeholder="Other spells, comma separated">
+      {{#if grimoire}}<div class="small muted"><i class="fas fa-book"></i> Also in the spellbook: {{grimoire}}</div>{{/if}}
+    </fieldset>
+    {{/each}}
+    {{/each}}
+  {{/if}}
+
+  {{#if step.gear}}
+    <h2 class="forge-h">Gear</h2>
+    <p class="hint"><i class="fas fa-coins"></i> Wealth for a level {{wealth.level}} character: <strong>{{wealth.budget}}</strong> (Core Rulebook, wealth by level). Pick a pack — every pack spends it all — then tweak the list if you like.</p>
+    <div class="pack-grid">
+      {{#each packs}}
+      <div class="pack {{#if selected}}selected{{/if}}">
+        <div class="pack-head"><i class="fas {{icon}}"></i> <strong>{{label}}</strong>{{#if selected}} <i class="fas fa-check"></i>{{/if}}</div>
+        <div class="small muted">{{desc}}</div>
+        <div class="pack-total">{{totalText}} <span class="small muted">+ {{goldText}} left over</span></div>
+        <details><summary>{{rows.length}} items</summary><ul class="pack-items">{{#each rows}}<li><span>{{line}}</span><span class="small muted">{{price}}</span></li>{{/each}}</ul></details>
+        <button data-action="use-pack" data-pack="{{id}}" {{#if selected}}disabled{{/if}}>{{#if selected}}In use{{else}}Use this pack{{/if}}</button>
+      </div>
+      {{/each}}
+    </div>
+    <div class="wealth-bar {{#if wealth.over}}over{{/if}}"><div style="width: {{wealth.pct}}%"></div></div>
+    <p class="small">{{#if wealth.custom}}<i class="fas fa-pen"></i> Edited by hand · {{/if}}Items {{wealth.total}} + gold {{wealth.gold}} of {{wealth.budget}}{{#if wealth.over}} <span class="warn">— over the wealth for this level</span>{{/if}}{{#if wealth.unpriced}} · <span class="muted">not priced: {{wealth.unpriced}}</span>{{/if}}</p>
+    <p class="hint">One item per line, compendium names. "+1 Longsword" and "Masterwork Breastplate" use the base item and apply the bonus; "x3" sets the quantity; "Potion of…", "Scroll of…" and "Wand of…" are made from the spell.</p>
+    <textarea data-gear rows="12" class="full mono">{{gearText}}</textarea>
+    <div class="toolbar"><button data-action="auto-gear"><i class="fas fa-rotate-left"></i> Back to the pack</button>
+      <label>Gold left over (gp) <input type="number" min="0" data-field="gold" data-dtype="Number" value="{{s.gold}}"></label></div>
+  {{/if}}
+
+  {{#if step.review}}
+    <h2 class="forge-h">Forge</h2>
+    {{#if missing.length}}
+    <h3><i class="fas fa-triangle-exclamation"></i> Not found in your compendiums</h3>
+    <table class="forge-table missing">
+      <tbody>{{#each missing}}<tr>
+        <td class="small">{{kind}}</td><td><strong>{{name}}</strong></td>
+        <td><input type="text" data-replace-input="{{key}}" placeholder="Replace with…">
+          {{#each suggestions}}<a class="chip" data-action="replace" data-key="{{../key}}" data-name="{{this}}">{{this}}</a>{{/each}}</td>
+        <td><a data-action="drop" data-key="{{key}}" title="Drop it"><i class="fas fa-trash"></i></a></td></tr>{{/each}}</tbody>
+    </table>
+    <p class="hint">Anything left here becomes a placeholder item and is listed in the biography.</p>
+    {{else}}<p class="ok"><i class="fas fa-circle-check"></i> All {{found}} items were found in your compendiums.</p>{{/if}}
+    {{#if matched.length}}<p class="small"><i class="fas fa-link"></i> Matched to your compendium names: {{#each matched}}<span class="chip">{{name}} → {{as}}</span> {{/each}}</p>{{/if}}
+    {{#if dropped.length}}<p class="small">Dropped: {{#each dropped}}<a class="chip" data-action="restore" data-key="{{key}}" title="Restore">{{name}} <i class="fas fa-rotate-left"></i></a>{{/each}}</p>{{/if}}
+    {{#if optionalMissing.length}}<p class="small muted">Recorded in the biography only: {{#each optionalMissing}}{{this}}{{#unless @last}}; {{/unless}}{{/each}}</p>{{/if}}
+    <h3>Tactics</h3>
+    <div class="grid2">
+      <label>Before Combat<textarea data-tactic="before" rows="2">{{tactics.before}}</textarea></label>
+      <label>During Combat — first round<textarea data-tactic="round1" rows="2">{{tactics.round1}}</textarea></label>
+      <label>During Combat — later rounds<textarea data-tactic="rounds" rows="2">{{tactics.rounds}}</textarea></label>
+      <label>Morale<textarea data-tactic="retreat" rows="2">{{tactics.retreat}}</textarea></label>
+    </div>
+    <label>Gear pack<select data-field="gearPack">{{#if s.gearManual}}<option value="" selected>Edited by hand</option>{{/if}}{{#each packOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} — {{totalText}}</option>{{/each}}</select></label>
+    {{#if npcTools}}<label>Destination<select data-field="destination">{{#each destinations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}
+    <div class="forge-buttons">
+      {{#if npcTools}}<button data-action="save-build"><i class="fas fa-floppy-disk"></i> Save as build</button>{{/if}}
+      <button class="forge-go" data-action="forge"><i class="fas fa-hammer"></i> Forge!</button>
+    </div>
+{{#if npcTools}}
+    <div class="forge-group">
+      <input type="number" min="2" max="20" data-field="groupCount" data-dtype="Number" value="{{s.groupCount}}" title="How many NPCs">
+      <label class="inline" title="Each member gets slightly different feats and choices"><input type="checkbox" data-field="groupVary" {{#if s.groupVary}}checked{{/if}}> vary feats</label>
+      <button data-action="forge-group"><i class="fas fa-people-group"></i> Forge a group</button>
+    </div>
+    {{/if}}
+  {{/if}}
+  </section>
+  <aside class="forge-side">
+    {{> "modules/forja-npc-pf1/templates/build-card.hbs" card=buildCard freeBuild=freeBuild}}
+    {{#if summary}}{{> "modules/forja-npc-pf1/templates/summary.hbs" summary=summary s=s}}{{else}}<p class="hint side-empty"><i class="fas fa-hand-point-left"></i> Choose a role and a class (or a premade in Quick mode). The build, its stats and what it gets ready to play appear here.</p>{{/if}}
+  </aside>
+  </div>
+  <footer class="forge-footer">
+    <div class="legend">{{#each ratings}}<span class="seal mini r-{{key}}" title="{{label}}: {{desc}}"><i class="fas {{icon}}"></i></span>{{/each}}</div>
+    {{#unless isFirst}}<button data-action="prev"><i class="fas fa-chevron-left"></i> Back</button>{{/unless}}
+    {{#if isLast}}{{else}}<button data-action="next">Next: {{nextLabel}} <i class="fas fa-chevron-right"></i></button>{{/if}}
+    {{#if plan}}{{#unless isLast}}<button class="forge-go small" data-action="forge" title="Forge now with the current choices (missing items become placeholders)"><i class="fas fa-hammer"></i> Forge!</button>{{/unless}}{{/if}}
+  </footer>
+{{/if}}
+</div>

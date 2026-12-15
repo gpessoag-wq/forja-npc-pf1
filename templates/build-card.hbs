@@ -1,0 +1,19 @@
+{{#if card}}
+<div class="build-card">
+  <div class="bc-head"><i class="fas {{card.roleIcon}}"></i> <span class="bc-name">{{card.name}}</span> <span class="stars" title="Difficulty to run">{{card.stars}}</span></div>
+  <div class="bc-role">{{card.roleLabel}}{{#if card.archetype}} · {{card.archetype}}{{/if}}{{#if card.adapted}} <span class="seal mini adapted" title="Uses a class adapted from D&D 3.5 (not official)"><i class="fas fa-right-left"></i> 3.5 → PF1</span>{{/if}}</div>
+  {{#if card.progressionText}}<div class="small"><i class="fas fa-layer-group"></i> {{card.progressionText}}</div>{{/if}}
+  <p class="bc-concept">“{{card.concept}}”</p>
+  <div class="bc-section">How it works</div>
+  <ol class="bc-engine">{{#each card.engine}}<li>{{this}}</li>{{/each}}</ol>
+  {{#if card.spikes.length}}
+  <div class="bc-section">Power spikes</div>
+  <ul class="bc-spikes">{{#each card.spikes}}<li class="{{#if reached}}reached{{/if}}"><span class="lvl">{{level}}</span> {{text}}</li>{{/each}}</ul>
+  {{/if}}
+</div>
+{{else}}{{#if freeBuild}}
+<div class="build-card">
+  <div class="bc-head"><i class="fas fa-wand-magic-sparkles"></i> <span class="bc-name">Free build</span></div>
+  <p class="bc-concept">No fixed plan: every slot gets the best-rated valid pick from the guides for this class.</p>
+</div>
+{{/if}}{{/if}}

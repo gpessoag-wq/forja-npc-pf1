@@ -1,0 +1,30 @@
+<div class="forge panel">
+  <div class="panel-head">
+    {{#if hp}}<span><i class="fas fa-heart"></i> {{hp.value}} / {{hp.max}}</span>{{/if}}
+    <a data-action="sheet" title="Open sheet"><i class="fas fa-id-card"></i></a>
+  </div>
+  {{#if attacks.length}}
+  <h3><i class="fas fa-hand-fist"></i> Attacks</h3>
+  <div class="panel-grid">{{#each attacks}}<button data-use="{{id}}" title="Roll {{name}}"><img src="{{img}}" width="18" height="18"> {{name}}</button>{{/each}}</div>
+  {{/if}}
+  {{#if buffs.length}}
+  <h3><i class="fas fa-wand-sparkles"></i> Buffs {{#if hasPre}}<button class="pre" data-action="pre"><i class="fas fa-shield-heart"></i> Pre-combat</button>{{/if}}</h3>
+  <div class="panel-grid">{{#each buffs}}<a class="chip {{#if active}}active{{/if}}" data-buff="{{id}}" title="{{#if pre}}Pre-combat · {{/if}}click to toggle">{{#if pre}}<i class="fas fa-hourglass-start"></i> {{/if}}{{name}}</a>{{/each}}</div>
+  {{/if}}
+  {{#if uses.length}}
+  <h3><i class="fas fa-battery-half"></i> Daily uses</h3>
+  <ul class="panel-list">{{#each uses}}<li>{{name}} <strong>{{value}}/{{max}}</strong> <a data-restore="{{id}}" title="Restore"><i class="fas fa-rotate-left"></i></a></li>{{/each}}</ul>
+  {{/if}}
+  {{#if consumables.length}}
+  <h3><i class="fas fa-flask"></i> Consumables</h3>
+  <div class="panel-grid">{{#each consumables}}<button data-use="{{id}}">{{name}} ×{{qty}}</button>{{/each}}</div>
+  {{/if}}
+  {{#if companions.length}}
+  <h3><i class="fas fa-paw"></i> Companions</h3>
+  <div class="panel-grid">{{#each companions}}<button data-companion="{{uuid}}">{{name}}</button>{{/each}}</div>
+  {{/if}}
+  {{#if tactics.length}}
+  <h3><i class="fas fa-chess"></i> Tactics</h3>
+  <dl class="panel-tactics">{{#each tactics}}<dt>{{k}}</dt><dd>{{v}}</dd>{{/each}}</dl>
+  {{/if}}
+</div>

@@ -1,0 +1,27 @@
+<div class="forge-summary">
+  <div class="sum-stats">
+    <span title="Hit points (average)"><i class="fas fa-heart"></i> {{summary.hp}}</span>
+    <span title="Base attack bonus"><i class="fas fa-crosshairs"></i> {{summary.bab}}</span>
+    <span title="Fortitude / Reflex / Will saves (base + ability modifier)"><i class="fas fa-shield-halved"></i> {{summary.fort}} / {{summary.ref}} / {{summary.will}}</span>
+    <span title="Challenge rating (PC-classed NPC)">CR {{summary.cr}}</span>
+  </div>
+  <div class="sum-abils">{{#each summary.abilities}}<span><b>{{label}}</b> {{value}} <small>{{mod}}</small></span>{{/each}}</div>
+  {{#each summary.picks}}<div class="small"><strong>{{label}}:</strong> {{value}}</div>{{/each}}
+  <div class="small"><strong>Feats:</strong> {{#each summary.feats}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+  {{#if summary.free.length}}<div class="small"><strong>Free feats (feat-tax rule):</strong> {{#each summary.free}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+  {{#if summary.options.length}}<div class="small"><strong>Class choices:</strong> {{#each summary.options}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+  {{#if summary.play}}
+  <div class="sum-play">
+    <div class="bc-section">Ready to play</div>
+    {{#if summary.play.archetype}}<div class="small"><i class="fas fa-shuffle"></i> <strong>Archetype applied:</strong> {{summary.play.archetype}}</div>{{/if}}
+    {{#if summary.play.buffs.length}}<div class="small"><i class="fas fa-wand-sparkles"></i> <strong>Buffs:</strong> {{#each summary.play.buffs}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+    {{#if summary.play.preCombat.length}}<div class="small"><i class="fas fa-shield-heart"></i> <strong>Pre-combat:</strong> {{#each summary.play.preCombat}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+    {{#if summary.play.attacks.length}}<div class="small"><i class="fas fa-hand-fist"></i> <strong>Attacks:</strong> {{#each summary.play.attacks}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+    {{#if summary.play.companions.length}}<div class="small"><i class="fas fa-paw"></i> <strong>Companions:</strong> {{#each summary.play.companions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>{{/if}}
+    <div class="small muted">Equipped gear, full daily uses, prepared spell slots and consumables are set automatically.</div>
+  </div>
+  {{/if}}
+  {{#if summary.roleMismatch}}<div class="warn small"><i class="fas fa-circle-info"></i> This class is not usually a {{summary.roleLabel}}; the build follows its own role.</div>{{/if}}
+  {{#unless summary.classFound}}<div class="warn small"><i class="fas fa-triangle-exclamation"></i> Class not found in your compendiums; using built-in data.</div>{{/unless}}
+  {{#if summary.warnings.length}}<details class="small warn"><summary>{{summary.warnings.length}} adjustment(s)</summary><ul>{{#each summary.warnings}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
+</div>
