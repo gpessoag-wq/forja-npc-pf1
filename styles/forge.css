@@ -1,0 +1,214 @@
+/* NPC Forge — parchment theme */
+.npc-forge .window-content { padding: 0; background: url("../../../ui/parchment.jpg") repeat, #efe3c8; color: #2b1d0e; }
+.npc-forge .forge { display: flex; flex-direction: column; height: 100%; font-family: "Signika", sans-serif; }
+.npc-forge h2.forge-h, .npc-forge .forge-title, .npc-forge .bc-name, .npc-forge .premade-name, .npc-forge .card h3 { font-family: "Modesto Condensed", "Palatino Linotype", serif; letter-spacing: .5px; }
+.npc-forge .forge-top { display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: linear-gradient(#5b2a12, #3b1a0a); color: #f4e4c1; border-bottom: 3px double #c9a24b; }
+.npc-forge .forge-title { font-size: 22px; color: #f7d27a; text-shadow: 0 0 6px #000; }
+.npc-forge .forge-modes { display: flex; gap: 2px; }
+.npc-forge .forge-modes .mode { padding: 2px 10px; border: 1px solid #c9a24b; border-radius: 12px; cursor: pointer; color: #f4e4c1; }
+.npc-forge .forge-modes .mode.active { background: #c9a24b; color: #3b1a0a; font-weight: bold; }
+.npc-forge .forge-header-line { flex: 1; font-style: italic; font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.npc-forge .forge-tools a { color: #f4e4c1; margin-left: 8px; cursor: pointer; }
+.npc-forge .forge-tools a.on { color: #7fd36b; }
+.npc-forge .forge-steps { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px 8px; border-bottom: 1px solid #b69660; background: rgba(120, 80, 30, .08); }
+.npc-forge .forge-step { padding: 2px 9px; border-radius: 12px; cursor: pointer; font-size: 12px; border: 1px solid transparent; }
+.npc-forge .forge-step.done { color: #4a6b2a; }
+.npc-forge .forge-step.active { background: #7a2e14; color: #fff; border-color: #c9a24b; }
+.npc-forge .forge-tip { margin: 6px 10px 0; padding: 6px 10px; border-left: 4px solid #4a6b2a; background: rgba(74, 107, 42, .12); font-size: 13px; }
+.npc-forge .forge-quick, .npc-forge .forge-detailed { display: grid; grid-template-columns: 1fr 300px; flex: 1; min-height: 0; }
+.npc-forge .forge-body { overflow-y: auto; padding: 8px 12px; }
+.npc-forge .forge-side { overflow-y: auto; padding: 8px; border-left: 2px solid #b69660; background: rgba(255, 248, 230, .45); }
+.npc-forge h2.forge-h { font-size: 22px; color: #7a2e14; border-bottom: 2px solid #c9a24b; margin: 6px 0; }
+.npc-forge h3 { margin: 10px 0 4px; color: #5b2a12; border: none; }
+.npc-forge label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 4px; }
+.npc-forge label.inline { display: inline-flex; align-items: center; gap: 4px; font-weight: normal; }
+.npc-forge label.full, .npc-forge .full { display: block; width: 100%; }
+.npc-forge .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.npc-forge .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
+.npc-forge .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 10px; }
+.npc-forge .inline-input { display: flex; gap: 4px; align-items: center; }
+.npc-forge .inline-input a { cursor: pointer; font-size: 16px; color: #7a2e14; }
+.npc-forge input, .npc-forge select, .npc-forge textarea { background: rgba(255, 252, 240, .85); border: 1px solid #a88850; }
+.npc-forge .small { font-size: 11px; } .npc-forge .muted { color: #6d5a3e; } .npc-forge .mono { font-family: monospace; }
+.npc-forge .hint { font-size: 12px; font-style: italic; color: #5d4a2e; }
+.npc-forge .warn { color: #8a3b00; } .npc-forge .bad { color: #a00; font-weight: bold; } .npc-forge .ok { color: #2f6b1f; }
+.npc-forge .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.npc-forge button { width: auto; flex: 0 0 auto; line-height: 24px; background: linear-gradient(#fbf1d9, #e4cf9d); border: 1px solid #a88850; color: #3b1a0a; }
+.npc-forge button:hover { box-shadow: 0 0 6px #c9a24b; }
+.npc-forge .pill { padding: 1px 8px; border-radius: 10px; background: rgba(0, 0, 0, .08); font-weight: bold; }
+.npc-forge .forge-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.npc-forge .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; border: 1px solid #a88850; cursor: pointer; font-size: 12px; background: rgba(255, 255, 255, .4); }
+.npc-forge .chip.active, .npc-forge .tabs .item.active { background: #7a2e14; color: #fff; }
+.npc-forge .chip.free { border-color: #4a6b2a; color: #2f6b1f; cursor: help; }
+.npc-forge .chip.feature { border-color: #5b5b8a; color: #3c3c6b; }
+/* premades & cards */
+.npc-forge .forge-premades { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
+.npc-forge .premade, .npc-forge .card { border: 1px solid #a88850; border-radius: 8px; padding: 6px 8px; cursor: pointer; background: rgba(255, 250, 235, .7); transition: transform .1s; }
+.npc-forge .premade:hover, .npc-forge .card:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(122, 46, 20, .35); }
+.npc-forge .premade.selected, .npc-forge .card.selected { border: 2px solid #7a2e14; background: rgba(201, 162, 75, .25); }
+.npc-forge .premade-name { font-size: 18px; color: #7a2e14; }
+.npc-forge .premade-meta { font-size: 11px; font-weight: bold; }
+.npc-forge .premade-blurb { font-size: 12px; font-style: italic; }
+.npc-forge .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.npc-forge .cards.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.npc-forge .card h3 { font-size: 18px; margin: 0 0 3px; color: #7a2e14; }
+.npc-forge .card .concept { font-style: italic; font-size: 12px; margin: 3px 0; }
+.npc-forge .card .engine { font-size: 12px; padding-left: 16px; margin: 2px 0; }
+.npc-forge .star { color: #c99400; } .npc-forge .stars { color: #c99400; font-size: 12px; }
+.npc-forge .tags { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 3px; }
+.npc-forge .tag { font-size: 10px; padding: 0 6px; border-radius: 8px; background: rgba(0, 0, 0, .08); }
+.npc-forge .tag.ok { background: #cfe6bd; } .npc-forge .tag.arch { background: #e1d0f2; }
+.npc-forge .forge-roles { display: flex; flex-wrap: wrap; gap: 4px; }
+.npc-forge .role { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid #a88850; border-radius: 12px; font-weight: normal; cursor: pointer; }
+.npc-forge .role input { display: none; } .npc-forge .role.selected { background: #7a2e14; color: #fff; }
+/* seals (ratings) */
+.npc-forge .seal { display: inline-flex; align-items: center; gap: 3px; min-width: 58px; justify-content: center; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 10px; color: #fff; background: #8b8b8b; cursor: help; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.npc-forge .seal.r-gold { background: radial-gradient(circle at 30% 30%, #ffe48a, #c99400); color: #3b2600; }
+.npc-forge .seal.r-blue { background: radial-gradient(circle at 30% 30%, #7fb0ff, #2453b5); }
+.npc-forge .seal.r-green { background: radial-gradient(circle at 30% 30%, #8fd17c, #2f7a23); }
+.npc-forge .seal.r-orange { background: radial-gradient(circle at 30% 30%, #ffc27a, #c86b00); }
+.npc-forge .seal.r-red { background: radial-gradient(circle at 30% 30%, #ff8a7a, #a3200f); }
+.npc-forge .seal.r-none { background: #b9ab90; color: #3b2600; }
+.npc-forge .seal-list .seal-row { display: grid; grid-template-columns: 80px 120px 150px 1fr auto; gap: 6px; align-items: center; padding: 3px 6px; border-bottom: 1px dashed #c9b083; cursor: pointer; }
+.npc-forge .seal-row:hover { background: rgba(201, 162, 75, .18); } .npc-forge .seal-row.selected { background: rgba(122, 46, 20, .18); }
+/* build card & summary */
+.npc-forge .build-card { border: 2px solid #7a2e14; border-radius: 10px; padding: 8px; background: rgba(255, 250, 235, .85); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); margin-bottom: 8px; }
+.npc-forge .bc-head { font-size: 20px; color: #7a2e14; }
+.npc-forge .bc-role { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #5d4a2e; }
+.npc-forge .bc-concept { font-style: italic; font-size: 13px; margin: 6px 0; }
+.npc-forge .bc-section { font-family: "Modesto Condensed", serif; font-size: 15px; color: #7a2e14; border-bottom: 1px solid #c9a24b; margin-top: 6px; }
+.npc-forge .bc-engine, .npc-forge .bc-spikes { font-size: 12px; padding-left: 18px; margin: 3px 0; }
+.npc-forge .bc-spikes { list-style: none; padding-left: 0; }
+.npc-forge .bc-spikes li { opacity: .55; } .npc-forge .bc-spikes li.reached { opacity: 1; }
+.npc-forge .lvl { display: inline-block; min-width: 20px; text-align: center; border-radius: 50%; background: #7a2e14; color: #fff; font-size: 10px; font-weight: bold; margin-right: 4px; }
+.npc-forge .forge-summary { border: 1px solid #a88850; border-radius: 8px; padding: 6px; background: rgba(255, 255, 255, .45); font-size: 12px; }
+.npc-forge .sum-stats { display: flex; flex-wrap: wrap; gap: 8px; font-weight: bold; margin-bottom: 4px; }
+.npc-forge .sum-abils { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 4px; }
+.npc-forge .forge-buttons { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+.npc-forge .forge-go { font-family: "Modesto Condensed", serif; font-size: 20px; line-height: 34px; padding: 0 18px; background: linear-gradient(#a8401c, #6b220c); color: #fff3d6; border-color: #3b1a0a; }
+.npc-forge .forge-go:hover { box-shadow: 0 0 12px #ff9b3d; }
+.npc-forge .forge-group { display: flex; gap: 6px; align-items: center; justify-content: flex-end; margin-top: 6px; }
+.npc-forge .forge-group input[type=number] { width: 52px; }
+/* timeline */
+.npc-forge .timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid #c9a24b; }
+.npc-forge .tl-level { position: relative; margin: 0 0 10px; padding-left: 18px; }
+.npc-forge .tl-badge { position: absolute; left: -33px; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #7a2e14; color: #fff; text-align: center; line-height: 28px; font-weight: bold; border: 2px solid #c9a24b; }
+.npc-forge .tl-level.spike .tl-badge { background: #c99400; color: #3b1a0a; box-shadow: 0 0 8px #ffcc4d; }
+.npc-forge .tl-head { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; align-items: center; margin-bottom: 2px; }
+.npc-forge .spike-chip { padding: 0 6px; border-radius: 8px; background: #ffe7a3; font-weight: bold; }
+.npc-forge .spike-chip.auto { background: #efe2bf; font-weight: normal; }
+.npc-forge .tl-row { display: grid; grid-template-columns: 150px 1fr 80px 110px; gap: 6px; align-items: center; margin: 2px 0; }
+.npc-forge .tl-row.inc { grid-template-columns: 150px 120px; }
+.npc-forge .tl-label { font-size: 11px; font-weight: bold; color: #5d4a2e; }
+.npc-forge .tl-row .src { font-size: 10px; color: #6d5a3e; font-style: italic; }
+.npc-forge .tl-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
+.npc-forge .pick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.npc-forge .pick-row input { width: 180px; }
+.npc-forge .forge-mini-timeline { font-size: 12px; padding-left: 0; list-style: none; columns: 2; }
+.npc-forge .forge-mini-timeline .spike { color: #8a5a00; font-weight: bold; }
+/* tables */
+.npc-forge .forge-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.npc-forge .forge-table th { text-align: left; background: rgba(122, 46, 20, .15); }
+.npc-forge .forge-table td, .npc-forge .forge-table th { padding: 2px 4px; border-bottom: 1px solid rgba(122, 46, 20, .15); }
+.npc-forge .forge-table input[type=number] { width: 50px; } .npc-forge .forge-table input.bad { border-color: #a00; }
+.npc-forge .forge-table tr.suggested { background: rgba(201, 162, 75, .15); }
+.npc-forge .forge-table .actions a { margin: 0 3px; cursor: pointer; }
+.npc-forge .spell-level { border: 1px solid #a88850; border-radius: 6px; margin-bottom: 6px; }
+.npc-forge .spell-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 6px; }
+.npc-forge label.spell { display: flex; align-items: center; gap: 4px; font-weight: normal; }
+.npc-forge .forge-footer { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-top: 2px solid #b69660; }
+.npc-forge .forge-footer .legend { flex: 1; display: flex; gap: 3px; flex-wrap: wrap; }
+.npc-forge .manager .forge-body { overflow-y: auto; }
+.npc-forge-open { margin-top: 4px; }
+.npc-forge-statblock { border-top: 2px solid #7a2e14; border-bottom: 2px solid #7a2e14; padding: 4px 0; }
+.npc-forge-statblock h4 { background: #7a2e14; color: #fff; padding: 0 4px; margin: 6px 0 2px; }
+/* forge panel */
+.npc-forge-panel .window-content { padding: 6px; }
+.npc-forge .panel h3 { display: flex; align-items: center; gap: 6px; font-family: "Modesto Condensed", serif; font-size: 16px; color: #7a2e14; border-bottom: 1px solid #c9a24b; }
+.npc-forge .panel h3 .pre { margin-left: auto; line-height: 18px; font-size: 11px; }
+.npc-forge .panel-head { display: flex; justify-content: space-between; font-weight: bold; }
+.npc-forge .panel-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.npc-forge .panel-grid button { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 20px; }
+.npc-forge .panel-grid img { border: none; }
+.npc-forge .panel-list { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+.npc-forge .panel-list li { display: flex; gap: 6px; } .npc-forge .panel-list a { margin-left: auto; cursor: pointer; }
+.npc-forge .panel-tactics { font-size: 12px; margin: 0; } .npc-forge .panel-tactics dt { font-weight: bold; } .npc-forge .panel-tactics dd { margin: 0 0 4px 8px; }
+.npc-forge-hud i { color: #f7d27a; }
+.npc-forge .seal.mini { min-width: 0; padding: 1px 5px; }
+.npc-forge .forge-footer { flex-wrap: wrap; }
+.npc-forge .side-empty { padding: 10px; }
+
+/* ---------- choice picker ---------- */
+.npc-forge input.pickable { cursor: pointer; background: rgba(255, 255, 255, .55) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%237a2e14'/></svg>") no-repeat right 8px center; padding-right: 22px; }
+.npc-forge input.pickable:hover { box-shadow: 0 0 0 1px #c99400; }
+.npc-forge .chip.pick { border-style: dashed; }
+.npc-forge .chip.pick:hover { background: rgba(201, 162, 75, .3); }
+.npc-forge .chip.pick.locked { border-style: solid; border-color: #7a2e14; }
+.npc-forge .forge-mini-timeline li { margin-bottom: 3px; break-inside: avoid; }
+.npc-forge .forge-picker { position: fixed; z-index: 1000; display: flex; flex-direction: column; background: #f4e9d0; border: 2px solid #7a2e14; border-radius: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, .45); font-size: 12px; color: #2b1a0a; }
+.npc-forge .forge-picker .fp-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: #7a2e14; color: #fff; }
+.npc-forge .forge-picker .fp-head a { color: #fff; }
+.npc-forge .forge-picker .fp-tools { display: flex; gap: 6px; align-items: center; padding: 6px; }
+.npc-forge .forge-picker .fp-search { flex: 1; }
+.npc-forge .forge-picker .fp-toggle { white-space: nowrap; font-size: 11px; }
+.npc-forge .forge-picker .fp-list { overflow-y: auto; flex: 1; padding: 0 4px; }
+.npc-forge .forge-picker .fp-row { display: grid; grid-template-columns: 70px 1fr; gap: 2px 6px; align-items: center; padding: 3px 4px; border-bottom: 1px dashed #c9b083; cursor: pointer; }
+.npc-forge .forge-picker .fp-row:hover { background: rgba(201, 162, 75, .25); }
+.npc-forge .forge-picker .fp-row.current { background: rgba(122, 46, 20, .15); font-weight: bold; }
+.npc-forge .forge-picker .fp-row.bad { opacity: .55; cursor: not-allowed; }
+.npc-forge .forge-picker .fp-row.bad .fp-why { color: #a3200f; }
+.npc-forge .forge-picker .fp-row.custom .fp-name { font-style: italic; }
+.npc-forge .forge-picker .fp-why { grid-column: 2; font-size: 10px; color: #6d5a3e; }
+.npc-forge .forge-picker .fp-foot { display: flex; justify-content: space-between; padding: 4px 8px; border-top: 1px solid #c9b083; }
+
+/* ---------- gear packs ---------- */
+.npc-forge .pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 6px 0; }
+.npc-forge .pack { border: 1px solid #a88850; border-radius: 6px; padding: 6px 8px; background: rgba(255, 255, 255, .35); display: flex; flex-direction: column; gap: 3px; }
+.npc-forge .pack.selected { border: 2px solid #7a2e14; background: rgba(122, 46, 20, .08); }
+.npc-forge .pack-head { color: #7a2e14; }
+.npc-forge .pack-total { font-weight: bold; }
+.npc-forge .pack-items { margin: 2px 0; padding-left: 0; list-style: none; font-size: 11px; max-height: 180px; overflow-y: auto; }
+.npc-forge .pack-items li { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px dotted #c9b083; }
+.npc-forge .pack button { margin-top: auto; }
+.npc-forge .wealth-bar { height: 8px; border-radius: 4px; background: rgba(0, 0, 0, .12); overflow: hidden; margin-top: 6px; }
+.npc-forge .wealth-bar > div { height: 100%; background: linear-gradient(90deg, #c99400, #7a2e14); }
+.npc-forge .wealth-bar.over > div { background: #a3200f; }
+
+/* ---------- multiclass ---------- */
+.npc-forge .tl-class { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.npc-forge .tl-class select { width: 190px; font-size: 11px; height: 22px; }
+.npc-forge .tl-class select.changed { border-color: #7a2e14; box-shadow: 0 0 0 1px #7a2e14; }
+.npc-forge .class-tag { font-weight: bold; color: #7a2e14; font-size: 12px; }
+.npc-forge .seal.adapted { background: radial-gradient(circle at 30% 30%, #c9a6ff, #5b2c9e); color: #fff; }
+.npc-forge .story-box { border: 1px dashed #5b2c9e; border-radius: 6px; padding: 4px 8px; margin: 4px 0; background: rgba(91, 44, 158, .06); }
+.npc-forge .dip-list { display: flex; flex-direction: column; gap: 4px; }
+.npc-forge .dip { display: grid; grid-template-columns: 70px 120px 1fr 90px; gap: 6px; align-items: center; border-bottom: 1px dashed #c9b083; padding: 2px 0; }
+.npc-forge .tl-why { font-size: 11px; color: #5a4520; font-style: italic; margin: 0 0 3px 156px; }
+
+/* v3.0 build filters */
+.npc-forge .build-filters { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0 8px; }
+.npc-forge .build-filters .chip { padding: 2px 8px; border: 1px solid #8b6b3a; border-radius: 12px; cursor: pointer; font-size: 12px; }
+.npc-forge .build-filters .chip.on { background: #7a2e12; color: #fff; border-color: transparent; }
+.npc-forge .build-filters .chip .n { opacity: .7; font-size: 11px; }
+.npc-forge .build-filters input[type=search] { flex: 1; min-width: 140px; height: 24px; }
+.npc-forge .card .credit { margin-top: 4px; font-style: italic; }
+
+/* v3.0.1 sheet header menu */
+.npc-forge-menu { position: fixed; z-index: 10000; min-width: 180px; background: #f4e9d2; border: 1px solid #7a2e12; border-radius: 4px; box-shadow: 0 3px 10px #0008; padding: 3px 0; font-family: "Signika", sans-serif; }
+.npc-forge-menu a { display: block; padding: 4px 10px; color: #2b1d0e; cursor: pointer; white-space: nowrap; }
+.npc-forge-menu a:hover { background: #7a2e12; color: #fff; }
+.npc-forge-menu a i { width: 16px; text-align: center; margin-right: 4px; }
+
+/* v3.0.3 surprise tab */
+.npc-forge .surprise-keep { display: flex; gap: 16px; margin: 6px 0; }
+.npc-forge .surprise-roll { margin: 10px 0; }
+.npc-forge .forge-go.big { font-size: 18px; padding: 6px 22px; width: auto; }
+.npc-forge .surprise-result { border: 1px solid #c9a24b; border-radius: 6px; padding: 8px 10px; background: #fff8; }
+.npc-forge .surprise-result h3 { margin: 0 0 2px; font-family: "Modesto Condensed", "Palatino Linotype", serif; font-size: 22px; }
+
+/* v3.1 premades */
+.npc-forge .forge-chips .premade-search { margin-left: auto; width: 180px; height: 24px; }
+.npc-forge .premade-details { border: 2px solid #7a2e14; border-radius: 8px; padding: 6px 10px; margin: 10px 0; background: rgba(201, 162, 75, .15); }
+.npc-forge .premade-details h2 { margin-top: 0; }
+.npc-forge details.roll-own > summary { cursor: pointer; list-style: revert; }
+.npc-forge .forge-premades { max-height: 360px; overflow-y: auto; padding-right: 4px; }
